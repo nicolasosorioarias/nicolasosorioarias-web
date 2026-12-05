@@ -36,18 +36,47 @@ const pageTitle = title ?? t.meta.title;
 // 1200x630 share image built by scripts/build-og.mjs from the hero close-up.
 const ogImage = new URL(`/og/og-${locale}.jpg`, site).href;
 
+const home = new URL('/', site).href;
+const ids = { person: `${home}#person`, website: `${home}#website` };
 const person = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': ids.person,
   name: 'Nicolás Osorio Arias',
   jobTitle: 'Senior Full-Stack Software Engineer',
-  url: canonical,
+  url: home,
   image: ogImage,
   email: `mailto:${t.contact.email}`,
-  sameAs: [t.contact.linkedinHref, t.contact.githubHref],
+  address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
   knowsAbout: t.stack.groups.flatMap((group) => group.items),
+  knowsLanguage: [
+    { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
+    { '@type': 'Language', name: 'English', alternateName: 'en' },
+  ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Escuela Colombiana de Ingeniería Julio Garavito' },
+  sameAs: [t.contact.linkedinHref, t.contact.githubHref],
 };
-const structuredData = jsonLd ?? person;
+const website = {
+  '@type': 'WebSite',
+  '@id': ids.website,
+  url: home,
+  name: 'Nicolás Osorio',
+  inLanguage: ['en', 'es'],
+  publisher: { '@id': ids.person },
+};
+const profilePage = {
+  '@type': 'ProfilePage',
+  '@id': `${canonical}#profile`,
+  url: canonical,
+  name: pageTitle,
+  inLanguage: locale,
+  isPartOf: { '@id': ids.website },
+  mainEntity: { '@id': ids.person },
+};
+/** Other pages pass their own node (e.g. an Article); the Person and WebSite are always included. */
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [person, website, jsonLd ?? profilePage],
+};
 ---
 
 <!doctype html>

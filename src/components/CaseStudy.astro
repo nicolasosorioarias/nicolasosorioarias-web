@@ -26,14 +26,15 @@ const url = new URL(paths[locale], site).href;
 const labels = t.caseStudy;
 
 const jsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': `${url}#article`,
+  isPartOf: { '@id': new URL('/#website', site).href },
   headline: data.title,
   description: data.description,
   inLanguage: locale,
   url,
   image: new URL(`/og/og-${locale}.jpg`, site).href,
-  author: { '@type': 'Person', name: 'Nicolás Osorio Arias', url: new URL(home, site).href },
+  author: { '@id': new URL('/#person', site).href },
   about: data.org,
 };
 ---
