@@ -31,13 +31,19 @@ for (const file of await htmlFiles(DIST)) {
   }
 }
 
+// Cloudflare Web Analytics: Cloudflare injects its beacon into every page at the edge.
+// It is cookieless and collects no personal data; it loads from static.cloudflareinsights.com
+// and reports to cloudflareinsights.com.
+const ANALYTICS_SCRIPT = 'https://static.cloudflareinsights.com';
+const ANALYTICS_REPORT = 'https://cloudflareinsights.com';
+
 const policy = [
   "default-src 'self'",
-  `script-src 'self' ${[...hashes].sort().join(' ')}`,
+  `script-src 'self' ${ANALYTICS_SCRIPT} ${[...hashes].sort().join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${ANALYTICS_REPORT}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
