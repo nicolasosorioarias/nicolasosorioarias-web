@@ -7,17 +7,17 @@ description: "Caso de estudio: prototipo funcional con GPT para la autoría de e
 org: Blackboard (Anthology)
 period: 2020–2026
 role: Ingeniero de Software Mid-Senior
-note: Prototipo interno, sin enlace público. Entregado después a otro equipo.
+note: Prototipo interno, sin enlace público. Después lo desarrolló otro equipo.
 order: 1
 ---
 
 ## Contexto
 
-Blackboard es una plataforma de aprendizaje con más de 100M de usuarios registrados en 70 países y cerca de 1.000 instituciones. El programa de innovación de la compañía exploraba cómo la IA podía ayudar a los instructores a crear evaluaciones.
+Blackboard es una plataforma de aprendizaje con más de 100M de usuarios registrados en 70 países y cerca de 1.000 instituciones. En la semana de innovación con IA de la compañía, propuse explorar cómo la IA podía ayudar a los instructores a crear evaluaciones.
 
 ## Mi rol
 
-Construí el prototipo funcional, como Ingeniero de Software Mid-Senior en un equipo ágil distribuido.
+Propuse la idea y la llevé a un prototipo funcional para presentarlo como demo, como Ingeniero de Software Mid-Senior en un equipo ágil distribuido.
 
 ## Decisiones técnicas clave
 
@@ -28,4 +28,4 @@ Construí el prototipo funcional, como Ingeniero de Software Mid-Senior en un eq
 
 ## Resultado
 
-Un prototipo funcional, entregado después a otro equipo para desarrollar las funcionalidades de IA.
+Una demo funcional. Después otro equipo la retomó y desarrolló las funcionalidades de IA, junto con otras ideas de esa semana.

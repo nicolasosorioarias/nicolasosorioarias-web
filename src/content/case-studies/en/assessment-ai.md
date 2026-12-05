@@ -7,17 +7,17 @@ description: "Case study: a working GPT-based prototype for AI-assisted assessme
 org: Blackboard (Anthology)
 period: 2020–2026
 role: Mid-Senior Software Engineer
-note: Internal prototype, no public link. Later handed over to another team.
+note: Internal prototype, no public link. Later developed by another team.
 order: 1
 ---
 
 ## Context
 
-Blackboard is a learning platform serving 100M+ registered users across 70 countries and nearly 1,000 institutions. The company's innovation program explored how AI could help instructors author assessments.
+Blackboard is a learning platform serving 100M+ registered users across 70 countries and nearly 1,000 institutions. During the company's AI innovation week, I proposed exploring how AI could help instructors author assessments.
 
 ## My role
 
-I built the working prototype, as a Mid-Senior Software Engineer on a distributed Agile team.
+I proposed the idea and built it into a working prototype to present as a demo, as a Mid-Senior Software Engineer on a distributed Agile team.
 
 ## Key technical decisions
 
@@ -28,4 +28,4 @@ I built the working prototype, as a Mid-Senior Software Engineer on a distribute
 
 ## Outcome
 
-A working prototype, later handed over to another team to develop the AI features.
+A working demo. Another team later took it forward and developed the AI features, alongside other ideas from that week.
