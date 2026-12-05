@@ -93,9 +93,6 @@ const poster = (variant: typeof desktop) =>
       </div>
     </div>
   </div>
-  <!-- Snap points at the first and last frame of the sequence (see "Scroll magnet" in the styles). -->
-  <span class="hs__snap hs__snap--start" aria-hidden="true"></span>
-  <span class="hs__snap hs__snap--end" aria-hidden="true"></span>
 </section>
 
 <style>
@@ -292,38 +289,6 @@ const poster = (variant: typeof desktop) =>
     height: 300vh;
   }
 
-  /* Scroll magnet: a scroll that comes to rest near the first or the last frame settles on it,
-     so the hero is seen whole at either end. Proximity, not mandatory: anywhere else the page
-     scrolls freely, and html.seq is never set under reduced motion. */
-  :global(html.seq) {
-    scroll-snap-type: y proximity;
-  }
-
-  /* Small markers, because a snap area taller than the viewport lets the browser scroll freely inside it. */
-  .hs__snap {
-    display: none;
-  }
-
-  :global(html.seq) .hs__snap {
-    display: block;
-    position: absolute;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
-  }
-
-  :global(html.seq) .hs__snap--start {
-    top: 0;
-    scroll-snap-align: start;
-    scroll-margin-top: 0;
-  }
-
-  :global(html.seq) .hs__snap--end {
-    bottom: 0;
-    scroll-snap-align: end;
-  }
-
   :global(html.seq) .hs__stage {
     position: sticky;
     top: 0;
@@ -513,7 +478,11 @@ const poster = (variant: typeof desktop) =>
 
 <script>
   import { initHeroSequence } from '../scripts/hero-sequence';
+  import { initHeroMagnet } from '../scripts/hero-magnet';
 
   const section = document.querySelector<HTMLElement>('[data-hs]');
-  if (section) initHeroSequence(section);
+  if (section) {
+    initHeroSequence(section);
+    initHeroMagnet(section);
+  }
 </script>
