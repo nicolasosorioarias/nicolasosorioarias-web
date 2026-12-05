@@ -141,10 +141,10 @@
         "title": "Autoría de evaluaciones asistida por IA",
         "org": "Blackboard (Anthology)",
         "tag": "Prototipo interno · EdTech · GPT",
-        "highlight": "Lo propuse y lo construí como demo; después lo desarrolló otro equipo",
+        "highlight": "Lo propuse, lo construí y lo presenté como demo; otros equipos lo llevaron al producto",
         "problem": "En la semana de innovación con IA de la compañía, propuse usar IA para ayudar a los instructores a crear evaluaciones.",
-        "built": "Un prototipo funcional con GPT: generación de preguntas con el contexto del curso y dificultad seleccionable, mejora de textos y sugerencia de retroalimentación de calificación, con aprobación del instructor antes de aplicar cualquier cambio. Construido en React e integrado con las vistas existentes en Angular.",
-        "result": "Una demo funcional; después otro equipo la retomó y desarrolló las funcionalidades de IA, junto con otras ideas de esa semana.",
+        "built": "Un prototipo con GPT: generación de preguntas con el contexto del curso y dificultad seleccionable, mejora de textos y sugerencia de retroalimentación de calificación, con aprobación del instructor antes de aplicar cualquier cambio. Construido en React e integrado con las vistas existentes en Angular.",
+        "result": "Lo presenté como demo; después otros equipos refinaron, ampliaron y llevaron esas funcionalidades al producto.",
         "stack": [
           "React",
           "Angular",
@@ -260,7 +260,7 @@
           "Construí funcionalidades para el editor de texto enriquecido, el componente central de autoría de contenido que usa cada estudiante e instructor, y para el sistema de anotaciones y calificación del visor de documentos.",
           "Estuve a cargo de las pruebas de performance de cada proyecto entregado por el equipo, ejecutando suites de pruebas en Python (pytest) y presentando las métricas de degradación al SME de performance y al equipo en las revisiones de Definition of Done.",
           "Impulsé el cumplimiento de accesibilidad (WCAG, Section 508) para clientes de educación superior y gobierno, probando las funcionalidades con lectores de pantalla y ajustándolas a mejores prácticas.",
-          "Propuse y construí un prototipo funcional con GPT para la autoría de evaluaciones asistida por IA durante la semana de innovación con IA de la compañía, en React integrado con las vistas existentes en Angular; lo presenté como demo y después otro equipo lo desarrolló, junto con otras ideas de esa semana.",
+          "Propuse y construí un prototipo con GPT para la autoría de evaluaciones asistida por IA durante la semana de innovación con IA de la compañía, en React integrado con las vistas existentes en Angular, y lo presenté como demo; después otros equipos refinaron, ampliaron y llevaron esas funcionalidades al producto.",
           "Revisé a diario los pull requests del equipo y presenté el trabajo entregado en inglés en las revisiones de Definition of Done, las sesiones del value stream y las demos de la compañía.",
           "Escribí pruebas unitarias con Jest y usé Docker, Kubernetes y Jenkins para crear y ejecutar instancias de prueba de la plataforma."
         ]
@@ -307,7 +307,7 @@
       },
       {
         "title": "IA donde aporta valor",
-        "body": "En la semana de innovación con IA de Blackboard propuse y construí un prototipo funcional con GPT para la autoría de evaluaciones asistida por IA, con aprobación del instructor antes de aplicar cualquier cambio. A diario trabajo con desarrollo guiado por especificación y asistido por IA en Claude Code.",
+        "body": "En la semana de innovación con IA de Blackboard propuse, construí y presenté como demo un prototipo con GPT para la autoría de evaluaciones asistida por IA, con aprobación del instructor antes de aplicar cualquier cambio. A diario trabajo con desarrollo guiado por especificación y asistido por IA en Claude Code.",
         "stat": {
           "value": "1",
           "label": "especificación maestra guía código, revisión y documentación"

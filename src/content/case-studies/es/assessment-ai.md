@@ -3,11 +3,11 @@ lang: es
 urlSlug: ai-assessment-authoring
 projectId: assessment-ai
 title: Autoría de evaluaciones asistida por IA
-description: "Caso de estudio: prototipo funcional con GPT para la autoría de evaluaciones asistida por IA en Blackboard (Anthology), con aprobación del instructor."
+description: "Caso de estudio: prototipo con GPT para la autoría de evaluaciones asistida por IA en Blackboard (Anthology), con aprobación del instructor."
 org: Blackboard (Anthology)
 period: 2020–2026
 role: Ingeniero de Software Mid-Senior
-note: Prototipo interno, sin enlace público. Después lo desarrolló otro equipo.
+note: Prototipo interno, sin enlace público. Después otros equipos llevaron esas funcionalidades al producto.
 diagram: assessment-flow
 order: 1
 ---
@@ -18,7 +18,7 @@ Blackboard es una plataforma de aprendizaje con más de 100M de usuarios registr
 
 ## Mi rol
 
-Propuse la idea y la llevé a un prototipo funcional para presentarlo como demo, como Ingeniero de Software Mid-Senior en un equipo ágil distribuido.
+Propuse la idea y construí el prototipo, como Ingeniero de Software Mid-Senior en un equipo ágil distribuido.
 
 ## Decisiones técnicas clave
 
@@ -29,4 +29,4 @@ Propuse la idea y la llevé a un prototipo funcional para presentarlo como demo,
 
 ## Resultado
 
-Una demo funcional. Después otro equipo la retomó y desarrolló las funcionalidades de IA, junto con otras ideas de esa semana.
+Lo presenté como demo; después otros equipos refinaron, ampliaron y llevaron esas funcionalidades al producto.

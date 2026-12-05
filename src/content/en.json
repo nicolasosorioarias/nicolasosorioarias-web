@@ -141,10 +141,10 @@
         "title": "AI-assisted assessment authoring",
         "org": "Blackboard (Anthology)",
         "tag": "Internal prototype · EdTech · GPT",
-        "highlight": "Proposed and built as a demo, later developed by another team",
+        "highlight": "Proposed, built and demoed; later shipped by other teams",
         "problem": "During the company's AI innovation week, I proposed using AI to help instructors author assessments.",
-        "built": "A working GPT-based prototype: question generation from course context with selectable difficulty, text enhancement and suggested grading feedback, with instructor approval before any change is applied. Built in React and integrated with the existing Angular views.",
-        "result": "A working demo; another team later took it forward and developed the AI features, alongside other ideas from that week.",
+        "built": "A GPT-based prototype: question generation from course context with selectable difficulty, text enhancement and suggested grading feedback, with instructor approval before any change is applied. Built in React and integrated with the existing Angular views.",
+        "result": "Presented as a demo; other teams later refined, extended and shipped these features in the product.",
         "stack": [
           "React",
           "Angular",
@@ -260,7 +260,7 @@
           "Built features for the Rich Text Editor, the core content-authoring component used by every student and instructor, and for the annotation and grading system of the document viewer.",
           "Owned performance testing for every project the team delivered, running performance test suites in Python (pytest) and presenting degradation metrics to the performance SME and the team in Definition of Done reviews.",
           "Drove accessibility compliance (WCAG, Section 508) for higher-education and government customers, testing delivered features with screen readers and fixing issues to meet best practices.",
-          "Proposed and built a working GPT-based prototype for AI-assisted assessment authoring during the company's AI innovation week, in React integrated with existing Angular views; presented as a demo and later developed by another team, alongside other ideas from that week.",
+          "Proposed and built a GPT-based prototype for AI-assisted assessment authoring during the company's AI innovation week, in React integrated with existing Angular views, and presented it as a demo; other teams later refined, extended and shipped these features in the product.",
           "Reviewed teammates' pull requests daily and presented delivered work in English in Definition of Done reviews, value-stream sessions and company demos.",
           "Wrote unit tests with Jest and used Docker, Kubernetes and Jenkins to build and run test instances of the platform."
         ]
@@ -307,7 +307,7 @@
       },
       {
         "title": "AI where it adds value",
-        "body": "During the company's AI innovation week at Blackboard I proposed and built a working GPT-based prototype for AI-assisted assessment authoring, with instructor approval before any change is applied. Day to day I work spec-driven and AI-assisted in Claude Code.",
+        "body": "During the company's AI innovation week at Blackboard I proposed, built and demoed a GPT-based prototype for AI-assisted assessment authoring, with instructor approval before any change is applied. Day to day I work spec-driven and AI-assisted in Claude Code.",
         "stat": {
           "value": "1",
           "label": "master spec drives code, review and docs"

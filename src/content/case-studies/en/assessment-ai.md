@@ -3,11 +3,11 @@ lang: en
 urlSlug: ai-assessment-authoring
 projectId: assessment-ai
 title: AI-assisted assessment authoring
-description: "Case study: a working GPT-based prototype for AI-assisted assessment authoring at Blackboard (Anthology), with instructor approval before any change applies."
+description: "Case study: a GPT-based prototype for AI-assisted assessment authoring at Blackboard (Anthology), with instructor approval before any change applies."
 org: Blackboard (Anthology)
 period: 2020–2026
 role: Mid-Senior Software Engineer
-note: Internal prototype, no public link. Later developed by another team.
+note: Internal prototype, no public link. Other teams later shipped these features in the product.
 diagram: assessment-flow
 order: 1
 ---
@@ -18,7 +18,7 @@ Blackboard is a learning platform serving 100M+ registered users across 70 count
 
 ## My role
 
-I proposed the idea and built it into a working prototype to present as a demo, as a Mid-Senior Software Engineer on a distributed Agile team.
+I proposed the idea and built the prototype, as a Mid-Senior Software Engineer on a distributed Agile team.
 
 ## Key technical decisions
 
@@ -29,4 +29,4 @@ I proposed the idea and built it into a working prototype to present as a demo, 
 
 ## Outcome
 
-A working demo. Another team later took it forward and developed the AI features, alongside other ideas from that week.
+I presented it as a demo; other teams later refined, extended and shipped these features in the product.
