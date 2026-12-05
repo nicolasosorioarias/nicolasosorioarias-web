@@ -4,7 +4,7 @@
 //
 // Only the visitor's own input starts a glide (wheel, touch, keys), never a programmatic
 // scroll, so anchor links, the scrollbar and "back to top" behave as usual. Input is held
-// only while the glide runs (about a second); Escape, Home or End stop it. Sequence mode
+// only while the glide runs (under three seconds); Escape, Home or End stop it. Sequence mode
 // (html.seq) is never set under reduced motion, so this never runs there either.
 
 const SCROLL_KEYS_DOWN = new Set(['ArrowDown', 'PageDown', ' ']);
@@ -23,7 +23,8 @@ export function initHeroMagnet(section: HTMLElement) {
   const last = () => first() + section.offsetHeight - window.innerHeight;
   const tolerance = 2;
 
-  const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // A gentle sine ease: the sequence plays at an even pace instead of rushing through the middle.
+  const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
   function stop() {
     gliding = false;
@@ -36,7 +37,7 @@ export function initHeroMagnet(section: HTMLElement) {
     if (Math.abs(distance) <= tolerance) return;
     // Slow enough to see the sequence play, scaled to how much of it is left.
     const span = Math.max(1, last() - first());
-    const duration = Math.round(500 + 900 * Math.min(1, Math.abs(distance) / span));
+    const duration = Math.round(1100 + 1700 * Math.min(1, Math.abs(distance) / span));
     const start = performance.now();
     gliding = true;
     const step = (now: number) => {

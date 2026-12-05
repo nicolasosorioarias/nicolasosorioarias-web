@@ -52,7 +52,7 @@
     "name": "Nicolás Osorio",
     "role": "Senior Full-Stack Software Engineer",
     "opening": {
-      "before": "7+ years building web products, 5 of them at Blackboard, ",
+      "before": "I've spent 7+ years building web products, 5 of them at Blackboard, ",
       "highlight": "a learning platform serving 100M+ users",
       "after": " in 70 countries."
     },
@@ -64,11 +64,20 @@
     "cvEs": "ES",
     "cvEsName": "Download CV in Spanish (PDF)",
     "ctaContact": "Contact",
-    "differentiatorsLabel": "Differentiators",
+    "differentiatorsLabel": "What I bring",
     "differentiators": [
-      "Performance at scale",
-      "Accessible by design",
-      "AI where it adds value"
+      {
+        "title": "Performance at scale",
+        "proof": "Performance testing · pytest · degradation metrics"
+      },
+      {
+        "title": "Accessible by design",
+        "proof": "WCAG · Section 508 · screen reader testing"
+      },
+      {
+        "title": "AI where it adds value",
+        "proof": "OpenAI GPT prototyping · Claude Code"
+      }
     ]
   },
   "heroV2": {

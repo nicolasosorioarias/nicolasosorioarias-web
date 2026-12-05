@@ -12,10 +12,14 @@ import manifest from '../content/hero-frames.json';
 type Variant = (typeof manifest.variants)['desktop'];
 
 // Node in the clip's final network that the page's signal line grows from,
-// as a fraction of the frame (source pixel 335, 485 of 1280 × 720).
-const LINK_ANCHOR = { x: 335 / 1280, y: 485 / 720 };
+// as a fraction of the frame (source pixel 750, 890 of 1920 × 1080): the low node by the
+// shoulder, so the line runs under the closing copy instead of through it.
+const LINK_ANCHOR = { x: 750 / 1920, y: 890 / 1080 };
 // A light push-in on top of the camera move; kept small so frames are never magnified past their resolution.
 const MAX_ZOOM = 0.05;
+// Horizontal centre of the face in the clip's final frames, as a fraction of the frame, and where it lands on screen.
+const FACE = { x: 0.585 };
+const END_FACE_X = 0.68;
 
 /** Desktop gets the 2560 set only on high-DPR screens with a fast, non-metered connection. */
 function desktopVariant(): Variant {
@@ -209,12 +213,16 @@ export function initHeroSequence(section: HTMLElement) {
 
     const cw = canvas!.width;
     const ch = canvas!.height;
-    // Desktop: the face starts right of the headline and pans further right as the opening line arrives.
-    const fx = phone.matches ? 0.5 : 0.8 - 0.65 * smooth(0.45, 0.8, p);
-    const fy = phone.matches ? 0.4 : 0.45;
     const scale = Math.max(cw / variant.width, ch / variant.height) * (1 + zoom);
     const dw = variant.width * scale;
     const dh = variant.height * scale;
+    // Desktop: the face starts right of the headline and, as the opening line arrives, settles
+    // with its centre at END_FACE_X of the viewport, so the close-up is never cut at the edge.
+    // The end frame also rises to keep the hair clear of the header.
+    const pan = smooth(0.45, 0.8, p);
+    const fxEnd = cw > dw ? 0.5 : Math.min(1, Math.max(0, (END_FACE_X * cw - FACE.x * dw) / (cw - dw)));
+    const fx = phone.matches ? 0.5 : 0.8 + (fxEnd - 0.8) * pan;
+    const fy = phone.matches ? 0.4 : 0.45 - 0.35 * pan;
     const dx = (cw - dw) * fx;
     const dy = (ch - dh) * fy;
     ctx!.drawImage(img, dx, dy, dw, dh);

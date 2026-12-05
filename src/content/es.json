@@ -52,7 +52,7 @@
     "name": "Nicolás Osorio",
     "role": "Ingeniero de Software Senior Full-Stack",
     "opening": {
-      "before": "Más de 7 años construyendo productos web, 5 de ellos en Blackboard, ",
+      "before": "Llevo más de 7 años construyendo productos web, 5 de ellos en Blackboard, ",
       "highlight": "una plataforma de aprendizaje con más de 100M de usuarios",
       "after": " en 70 países."
     },
@@ -64,11 +64,20 @@
     "cvEs": "ES",
     "cvEsName": "Descargar CV en español (PDF)",
     "ctaContact": "Contacto",
-    "differentiatorsLabel": "Diferenciadores",
+    "differentiatorsLabel": "Lo que aporto",
     "differentiators": [
-      "Performance a escala",
-      "Accesible desde el diseño",
-      "IA donde aporta valor"
+      {
+        "title": "Performance a escala",
+        "proof": "Pruebas con pytest · métricas de degradación"
+      },
+      {
+        "title": "Accesible desde el diseño",
+        "proof": "WCAG · Section 508 · pruebas con lectores de pantalla"
+      },
+      {
+        "title": "IA donde aporta valor",
+        "proof": "Prototipos con OpenAI GPT · Claude Code"
+      }
     ]
   },
   "heroV2": {

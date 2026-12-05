@@ -99,7 +99,7 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
                 <span />
                 <span />
               </span>
-              <span class="frame__url">{lead.link?.label}</span>
+              <span class="frame__url">{lead.link?.label}{lead.link && <Icon name="arrow-up-right" />}</span>
             </div>
             <div class="frame__view">
               <picture>
@@ -114,6 +114,9 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
                 />
               </picture>
             </div>
+            {lead.link && (
+              <a class="frame__open" href={lead.link.href} target="_blank" rel="noopener" tabindex="-1" aria-label={lead.link.label} />
+            )}
           </figure>
         )
       }
@@ -177,7 +180,7 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
                     <span />
                     <span />
                   </span>
-                  <span class="frame__url">{project.link?.label}</span>
+                  <span class="frame__url">{project.link?.label}{project.link && <Icon name="arrow-up-right" />}</span>
                 </div>
                 <div class="frame__view">
                   <picture>
@@ -192,6 +195,9 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
                     />
                   </picture>
                 </div>
+                {project.link && (
+                  <a class="frame__open" href={project.link.href} target="_blank" rel="noopener" tabindex="-1" aria-label={project.link.label} />
+                )}
               </figure>
             )}
           </article>
@@ -422,6 +428,7 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
   }
 
   .frame {
+    position: relative;
     margin: 0;
     border: 1px solid var(--line-strong);
     border-radius: 10px;
@@ -458,6 +465,38 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
     color: var(--text-2);
     font-family: var(--font-mono);
     font-size: 0.75rem;
+  }
+
+  /* With a live site, the whole window opens it (the text link above stays the keyboard path). */
+  .frame__open {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .frame__url {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 200ms var(--ease-out);
+  }
+
+  .frame__url :global(svg) {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transform: translate(-3px, 3px);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+
+  .frame:has(.frame__open:hover) .frame__url {
+    color: var(--accent);
+  }
+
+  .frame:has(.frame__open:hover) .frame__url :global(svg) {
+    opacity: 1;
+    transform: none;
   }
 
   .frame__view {

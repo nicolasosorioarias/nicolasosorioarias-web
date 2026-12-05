@@ -80,16 +80,22 @@ const poster = (variant: typeof desktop) =>
         <p class="hs__opening">
           {hero.opening.before}<span class="key">{hero.opening.highlight}</span>{hero.opening.after}
         </p>
-        <ul class="hs__diff" aria-label={hero.differentiatorsLabel}>
+        <p class="hs__kicker label" id="hero-proof" aria-hidden="true">{hero.differentiatorsLabel}</p>
+        <ul class="hs__diff" aria-labelledby="hero-proof">
           {
-            hero.differentiators.map((item, index) => (
+            hero.differentiators.map((item) => (
               <li>
-                {index > 0 && <span class="diamond" aria-hidden="true" />}
-                {item}
+                <span class="hs__diff-node" aria-hidden="true" />
+                <span class="hs__diff-title">{item.title}</span>
+                <span class="hs__diff-proof">{item.proof}</span>
               </li>
             ))
           }
         </ul>
+        <a class="btn btn-primary hs__next" href="#projects" data-magnetic>
+          {hero.ctaProjects}
+          <Icon name="arrow-down" />
+        </a>
       </div>
     </div>
   </div>
@@ -208,7 +214,7 @@ const poster = (variant: typeof desktop) =>
 
   /* The outro shares the frame with the close-up, so it stays in the left third. */
   .hs__outro {
-    max-width: 28rem;
+    max-width: 30rem;
   }
 
   h1 {
@@ -265,22 +271,59 @@ const poster = (variant: typeof desktop) =>
     letter-spacing: -0.01em;
   }
 
+  .hs__kicker {
+    margin-top: clamp(1.75rem, 4vh, 2.5rem);
+    letter-spacing: 0.16em;
+  }
+
+  /* Each strength with its proof underneath: a small node on the page's signal line. */
   .hs__diff {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+    padding: 0;
     list-style: none;
-    color: var(--text-2);
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: 0.04em;
   }
 
   .hs__diff li {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 2px;
     align-items: center;
-    gap: 16px;
+  }
+
+  .hs__diff-node {
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--key);
+    transform: rotate(45deg);
+  }
+
+  .hs__diff-title {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .hs__diff-proof {
+    grid-column: 2;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.02em;
+  }
+
+  /* Only the scrolled close-up needs its own way on; without the sequence the intro buttons sit right above. */
+  .hs__next {
+    display: none;
+    margin-top: clamp(1.75rem, 4vh, 2.5rem);
+  }
+
+  :global(html.seq) .hs__next {
+    display: inline-flex;
   }
 
   /* ---------- Sequence mode (html.seq) ---------- */
@@ -339,10 +382,27 @@ const poster = (variant: typeof desktop) =>
     transform: translateY(calc(-50% + (var(--s1) - 1) * 72px));
   }
 
+  /* Centred in the space under the floating header. */
   :global(html.seq) .hs__outro {
-    top: 24%;
+    top: calc(50% + var(--header-h) / 2);
     opacity: var(--s2);
-    transform: translateY(calc((1 - var(--s2)) * 28px));
+    transform: translateY(calc(-50% + (1 - var(--s2)) * 28px));
+  }
+
+  /* Short desktop windows: the close-up copy tightens so it never touches the header. */
+  @media (min-width: 760px) and (max-height: 760px) {
+    .hs__opening {
+      font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.45rem);
+    }
+
+    .hs__kicker,
+    .hs__next {
+      margin-top: 1.25rem;
+    }
+
+    .hs__diff {
+      gap: 0.6rem;
+    }
   }
 
   :global(html.seq) .hs:global(.is-intro-off) .hs__intro,
@@ -426,11 +486,10 @@ const poster = (variant: typeof desktop) =>
     }
 
     .hs__diff {
-      flex-direction: column;
-      gap: 6px;
+      gap: 0.75rem;
     }
 
-    .hs__diff .diamond {
+    :global(html.seq) .hs__next {
       display: none;
     }
 
@@ -472,6 +531,7 @@ const poster = (variant: typeof desktop) =>
 
     :global(html.seq) .hs__outro {
       top: 0.5rem;
+      transform: translateY(calc((1 - var(--s2)) * 28px));
     }
   }
 </style>
