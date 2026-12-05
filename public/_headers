@@ -20,7 +20,7 @@
 /assets/profile/*
   Cache-Control: public, max-age=604800
 
-/assets/cv/*
+/cv/*
   Cache-Control: public, max-age=86400
 
 /og/*

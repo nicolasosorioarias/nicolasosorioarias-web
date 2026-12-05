@@ -11,8 +11,8 @@ export function getContent(locale: Locale): Content {
 }
 
 export const CV_FILES = {
-  en: '/assets/cv/Nicolas_Osorio_CV_General_EN_Web.pdf',
-  es: '/assets/cv/Nicolas_Osorio_CV_General_ES_Web.pdf',
+  en: '/cv/nicolas-osorio-cv-en.pdf',
+  es: '/cv/nicolas-osorio-cv-es.pdf',
 } as const;
 
 export const PORTRAIT = {
