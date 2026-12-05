@@ -64,7 +64,7 @@
     "cvEs": "ES",
     "cvEsName": "Download CV in Spanish (PDF)",
     "ctaContact": "Contact",
-    "differentiatorsLabel": "What I bring",
+    "differentiatorsLabel": "Core strengths",
     "differentiators": [
       {
         "title": "Performance at scale",
@@ -282,20 +282,40 @@
     "title": "How I work",
     "items": [
       {
+        "title": "End to end, idea to launch",
+        "body": "At Fusepong I built Easymail on my own: a Ruby on Rails and PostgreSQL backend, a Vue.js back office and an iOS and Android app. Today I take client projects from requirements discovery to launch, like the corporate site for Servicios Informáticos and the Rosita Store platform.",
+        "stat": {
+          "value": "70",
+          "label": "days to launch Easymail as the sole developer"
+        }
+      },
+      {
         "title": "Performance at scale",
-        "body": "Five years building for a platform serving 100M+ users across 70 countries. I owned performance testing for every project the team delivered, with test suites in Python (pytest), and presented degradation metrics in Definition of Done reviews."
+        "body": "Five years at Blackboard. I owned performance testing for every project the team delivered, with test suites in Python (pytest), and presented degradation metrics in Definition of Done reviews.",
+        "stat": {
+          "value": "100M+",
+          "label": "users on the platform, across 70 countries"
+        }
       },
       {
         "title": "Accessible by design",
-        "body": "I drove accessibility compliance (WCAG, Section 508) for higher-education and government customers, testing features with screen readers and fixing issues to meet best practices. This site scores 100 on Lighthouse accessibility."
+        "body": "I drove accessibility compliance (WCAG, Section 508) for higher-education and government customers, testing features with screen readers and fixing issues to meet best practices.",
+        "stat": {
+          "value": "100",
+          "label": "Lighthouse accessibility score on this site"
+        }
       },
       {
         "title": "AI where it adds value",
-        "body": "At Blackboard I built a working GPT-based prototype for AI-assisted assessment authoring, with instructor approval before any change is applied. Every day I work with spec-driven, AI-assisted development in Claude Code: one master specification drives implementation, code review and documentation."
+        "body": "During the company's AI innovation week at Blackboard I proposed and built a working GPT-based prototype for AI-assisted assessment authoring, with instructor approval before any change is applied. Day to day I work spec-driven and AI-assisted in Claude Code.",
+        "stat": {
+          "value": "1",
+          "label": "master spec drives code, review and docs"
+        }
       }
     ],
     "teamLabel": "What I bring to a team",
-    "team": "ownership from day one, a high bar for quality, and the initiative to propose what's next, not just build what's asked."
+    "team": "I own my work from day one, I care about the details nobody asks for, and I bring ideas worth building, not just closed tickets."
   },
   "stack": {
     "title": "Stack",

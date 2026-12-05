@@ -64,7 +64,7 @@
     "cvEs": "ES",
     "cvEsName": "Descargar CV en español (PDF)",
     "ctaContact": "Contacto",
-    "differentiatorsLabel": "Lo que aporto",
+    "differentiatorsLabel": "Fortalezas",
     "differentiators": [
       {
         "title": "Performance a escala",
@@ -282,20 +282,40 @@
     "title": "Cómo trabajo",
     "items": [
       {
+        "title": "De punta a punta, de la idea al lanzamiento",
+        "body": "En Fusepong construí Easymail solo: un backend en Ruby on Rails con PostgreSQL, un backoffice en Vue.js y una app para iOS y Android. Hoy llevo proyectos de clientes desde el levantamiento de requerimientos hasta el lanzamiento, como el sitio corporativo de Servicios Informáticos y la plataforma de Rosita Store.",
+        "stat": {
+          "value": "70",
+          "label": "días para lanzar Easymail como único desarrollador"
+        }
+      },
+      {
         "title": "Performance a escala",
-        "body": "Cinco años construyendo para una plataforma con más de 100M de usuarios en 70 países. Estuve a cargo de las pruebas de performance de cada proyecto que entregó el equipo, con suites en Python (pytest), y presenté las métricas de degradación en las revisiones de Definition of Done."
+        "body": "Cinco años en Blackboard. Estuve a cargo de las pruebas de performance de cada proyecto que entregó el equipo, con suites en Python (pytest), y presenté las métricas de degradación en las revisiones de Definition of Done.",
+        "stat": {
+          "value": "100M+",
+          "label": "usuarios en la plataforma, en 70 países"
+        }
       },
       {
         "title": "Accesible desde el diseño",
-        "body": "Impulsé el cumplimiento de accesibilidad (WCAG, Section 508) para clientes de educación superior y gobierno, probando las funcionalidades con lectores de pantalla y ajustándolas a mejores prácticas. Este sitio obtiene 100 en accesibilidad en Lighthouse."
+        "body": "Impulsé el cumplimiento de accesibilidad (WCAG, Section 508) para clientes de educación superior y gobierno, probando las funcionalidades con lectores de pantalla y ajustándolas a mejores prácticas.",
+        "stat": {
+          "value": "100",
+          "label": "puntaje de accesibilidad en Lighthouse de este sitio"
+        }
       },
       {
         "title": "IA donde aporta valor",
-        "body": "En Blackboard construí un prototipo funcional con GPT para la autoría de evaluaciones asistida por IA, con aprobación del instructor antes de aplicar cualquier cambio. A diario trabajo con desarrollo guiado por especificación y asistido por IA en Claude Code: un documento maestro guía la implementación, la revisión de código y la documentación."
+        "body": "En la semana de innovación con IA de Blackboard propuse y construí un prototipo funcional con GPT para la autoría de evaluaciones asistida por IA, con aprobación del instructor antes de aplicar cualquier cambio. A diario trabajo con desarrollo guiado por especificación y asistido por IA en Claude Code.",
+        "stat": {
+          "value": "1",
+          "label": "especificación maestra guía código, revisión y documentación"
+        }
       }
     ],
     "teamLabel": "Lo que aporto a un equipo",
-    "team": "ownership desde el primer día, un estándar alto de calidad y la iniciativa de proponer lo que sigue, no solo construir lo que se pide."
+    "team": "me hago cargo desde el primer día, cuido los detalles que nadie pide y propongo ideas que vale la pena construir, no solo cierro tickets."
   },
   "stack": {
     "title": "Stack",

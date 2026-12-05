@@ -1,4 +1,10 @@
 ---
+// How I work: four principles on one signal rail, each with the figure that proves it, and a
+// closing statement about what I bring to a team.
+// Scroll: the rail fills as the section comes into view and each node lights when the signal
+// reaches it; the figures count up once; the closing statement lights word by word as it is read.
+// Cursor: each column carries a spotlight, its node turns, and its figure catches the light.
+// Without motion (or without JavaScript) everything is shown finished and still.
 import type { Content } from '../i18n';
 
 interface Props {
@@ -7,6 +13,11 @@ interface Props {
 
 const { t } = Astro.props;
 const { howIWork } = t;
+
+// The closing statement, split into words so it can light up as it is read.
+const leadWords = `${howIWork.teamLabel}:`.split(' ');
+const teamWords = howIWork.team.split(' ');
+const wordCount = leadWords.length + teamWords.length;
 ---
 
 <section class="section how" id="how-i-work" aria-labelledby="how-title">
@@ -16,50 +27,108 @@ const { howIWork } = t;
       <h2 id="how-title">{howIWork.title}</h2>
     </div>
 
-    <ul class="principles">
-      {
-        howIWork.items.map((item, index) => (
-          <li style={`--reveal-delay: ${index * 110}ms`} data-reveal data-spotlight data-principle>
-            <span class="spot" aria-hidden="true">
-              <span class="spot__glow" />
-            </span>
-            <span class="principles__node" aria-hidden="true">
-              <span class="principles__dot" />
-            </span>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="principles" data-principles>
+      <span class="rail" aria-hidden="true">
+        <span class="rail__fill"></span>
+        <span class="rail__head"></span>
+      </span>
 
-    <p class="team" data-reveal>
-      <span class="team__lead">{howIWork.teamLabel}:</span>
-      {howIWork.team}
+      <ol class="principles__list">
+        {
+          howIWork.items.map((item, index) => (
+            <li style={`--reveal-delay: ${index * 110}ms`} data-reveal data-spotlight data-principle>
+              <span class="spot" aria-hidden="true">
+                <span class="spot__glow" />
+              </span>
+              <span class="principles__top" aria-hidden="true">
+                <span class="principles__node" data-principle-node>
+                  <span class="principles__dot" />
+                </span>
+                <span class="principles__index">{String(index + 1).padStart(2, '0')}</span>
+              </span>
+              <h3>{item.title}</h3>
+              <p class="stat">
+                <span class="stat__value" aria-hidden="true" data-count={item.stat.value}>
+                  {item.stat.value}
+                </span>
+                <span class="sr-only">{item.stat.value} </span>
+                <span class="stat__label">{item.stat.label}</span>
+              </p>
+              <p class="principles__body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p class="team" style={`--n: ${wordCount}`} data-team data-reveal>
+      {leadWords.map((word, i) => (
+        <>
+          <span class="team__word team__lead" style={`--i: ${i}`}>
+            {word}
+          </span>{' '}
+        </>
+      ))}
+      {teamWords.map((word, i) => (
+        <>
+          <span class="team__word" style={`--i: ${leadWords.length + i}`}>
+            {word}
+          </span>{i < teamWords.length - 1 && ' '}
+        </>
+      ))}
     </p>
   </div>
 </section>
 
 <style>
+  /* ---------- Rail ---------- */
   .principles {
+    --rail: 1;
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
-    list-style: none;
   }
 
-  .principles::before {
-    content: '';
+  .rail {
     position: absolute;
     top: 6px;
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, var(--accent), var(--line) 70%, transparent);
+    background: linear-gradient(90deg, var(--line-strong), var(--line) 70%, transparent);
   }
 
-  .principles li {
+  .rail__fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--accent), var(--key));
+    transform: scaleX(var(--rail));
+    transform-origin: left center;
+  }
+
+  /* The signal's head: a small light riding the end of the fill. */
+  .rail__head {
+    position: absolute;
+    top: -3px;
+    left: calc(var(--rail) * 100%);
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 10px 2px rgb(169 196 255 / 0.85),
+      0 0 24px 6px rgb(91 140 255 / 0.45);
+    opacity: calc((1 - var(--rail)) * 12);
+  }
+
+  .principles__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 0.5rem + 2vw, 2.75rem);
+    list-style: none;
+  }
+
+  .principles__list li {
     position: relative;
     display: grid;
     align-content: start;
@@ -67,28 +136,60 @@ const { howIWork } = t;
     padding: 0 0 0.5rem;
   }
 
-  .principles li > :not(.spot):not(.principles__node) {
+  /* Desktop: titles, figures and texts line up across the four columns. */
+  @media (min-width: 1024px) {
+    .principles__list {
+      grid-template-rows: repeat(4, auto);
+      row-gap: 0;
+    }
+
+    .principles__list li {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 1rem;
+    }
+  }
+
+  .principles__list li > :not(.spot) {
     position: relative;
     z-index: 1;
   }
 
-  .principles li .spot {
+  .principles__list li .spot {
     inset: -24px -16px -16px;
   }
 
-  /* The diamond turns into a lit node when the principle is explored. */
+  .principles__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* The number sits on the rail with a little night around it, so the line passes behind it. */
+  .principles__index {
+    padding: 0 8px;
+    margin-left: -6px;
+    background: var(--night);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.12em;
+    transition: color 300ms ease;
+  }
+
+  /* The diamond turns into a lit node when the signal reaches it or the cursor explores it. */
   .principles__node {
     position: relative;
-    z-index: 1;
     width: 13px;
     height: 13px;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--line-strong);
     background: var(--night);
     transform: rotate(45deg);
     box-shadow: 0 0 0 5px var(--night);
     transition:
       transform 600ms var(--ease-out),
-      border-color 300ms ease;
+      border-color 300ms ease,
+      box-shadow 400ms ease;
   }
 
   .principles__dot {
@@ -100,31 +201,80 @@ const { howIWork } = t;
     transition: transform 500ms var(--ease-out);
   }
 
-  .principles li:hover .principles__node,
-  .principles li:global(.is-current) .principles__node {
+  li:global(.is-reached) .principles__node {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 5px var(--night),
+      0 0 16px 2px rgb(91 140 255 / 0.45);
+  }
+
+  li:global(.is-reached) .principles__dot {
+    transform: scale(1) rotate(-45deg);
+  }
+
+  li:global(.is-reached) .principles__index {
+    color: var(--key);
+  }
+
+  li:hover .principles__node {
     transform: rotate(225deg);
     border-color: var(--key);
   }
 
-  .principles li:hover .principles__dot,
-  .principles li:global(.is-current) .principles__dot {
+  li:hover .principles__dot {
     transform: scale(1) rotate(-45deg);
   }
 
-  .principles h3 {
-    margin-top: 0.75rem;
+  .principles__list h3 {
+    margin-top: 0.5rem;
     color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- The figure that proves each principle ---------- */
+  .stat {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 0 1.1rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .stat__value {
+    display: block;
+    width: fit-content;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.9rem + 1.8vw, 3.25rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .stat__label {
+    max-width: 30ch;
+    color: var(--label);
     font-family: var(--font-mono);
-    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: var(--fs-label);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
   }
 
-  .principles p {
+  .principles__body {
     max-width: 38ch;
+    transition: color 300ms ease;
   }
 
+  li:hover .principles__body {
+    color: var(--text);
+  }
+
+  /* ---------- Closing statement ---------- */
   .team {
+    --q: 1;
     max-width: 24em;
     margin-top: clamp(4rem, 3rem + 4vw, 6.5rem);
     color: var(--text);
@@ -139,24 +289,40 @@ const { howIWork } = t;
     color: var(--text-2);
   }
 
-  @media (max-width: 860px) {
-    .principles {
+  /* Each word lights when the reading point passes it; all words are lit before the end. */
+  :global(html.motion) .team__word {
+    opacity: clamp(0.16, calc(var(--q) * (var(--n) + 6) - var(--i)), 1);
+    transition: opacity 180ms linear;
+  }
+
+  /* ---------- Phones: the rail runs down the left ---------- */
+  @media (max-width: 1023px) {
+    .principles__list {
       grid-template-columns: minmax(0, 1fr);
+      gap: 2.75rem;
       padding-left: 34px;
     }
 
-    .principles::before {
+    .rail {
       top: 8px;
       bottom: 8px;
       left: 6px;
       right: auto;
       width: 1px;
       height: auto;
-      background: linear-gradient(180deg, var(--accent), var(--line));
+      background: linear-gradient(180deg, var(--line-strong), var(--line));
     }
 
-    .principles li {
-      position: relative;
+    .rail__fill {
+      background: linear-gradient(180deg, var(--accent), var(--key));
+      transform: scaleY(var(--rail));
+      transform-origin: center top;
+    }
+
+    .rail__head {
+      top: calc(var(--rail) * 100%);
+      left: -3px;
+      margin: -3.5px 0 0;
     }
 
     .principles__node {
@@ -165,10 +331,15 @@ const { howIWork } = t;
       left: -34px;
     }
 
-    .principles h3 {
+    .principles__list h3 {
       margin-top: 0;
     }
+  }
 
+  @media (prefers-reduced-motion: reduce) {
+    .rail__head {
+      display: none;
+    }
   }
 </style>
 
@@ -176,13 +347,78 @@ const { howIWork } = t;
   import { initSpotlights } from '../scripts/pointer';
 
   const how = document.getElementById('how-i-work');
-  if (how) {
+  const principles = how?.querySelector<HTMLElement>('[data-principles]');
+  const team = how?.querySelector<HTMLElement>('[data-team]');
+
+  if (how && principles && team) {
     initSpotlights(how);
-    // Readers without a hover (touch, keyboard) see each principle light up as it crosses the middle of the viewport.
-    how.querySelectorAll<HTMLElement>('[data-principle]').forEach((item) => {
-      new IntersectionObserver(([entry]) => item.classList.toggle('is-current', entry.isIntersecting), {
-        rootMargin: '-40% 0px -40% 0px',
-      }).observe(item);
-    });
+
+    const items = [...principles.querySelectorAll<HTMLElement>('[data-principle]')];
+    const rail = principles.querySelector<HTMLElement>('.rail')!;
+    const vertical = window.matchMedia('(max-width: 1023px)');
+    const clamp = (value: number) => Math.min(1, Math.max(0, value));
+    const motion = document.documentElement.classList.contains('motion');
+
+    if (!motion) {
+      // Still: the rail is full and every node is lit.
+      items.forEach((item) => item.classList.add('is-reached'));
+    } else {
+      let frame = 0;
+      let near = false;
+
+      const update = () => {
+        frame = 0;
+        const vh = window.innerHeight;
+        const box = principles.getBoundingClientRect();
+        const line = rail.getBoundingClientRect();
+        // Desktop: the signal crosses the row while it rises from 85% to 40% of the viewport.
+        // Phones: it follows the reading point, 60% down the screen.
+        const progress = vertical.matches ? clamp((vh * 0.6 - box.top) / box.height) : clamp((vh * 0.85 - box.top) / (vh * 0.45));
+        principles.style.setProperty('--rail', progress.toFixed(3));
+        items.forEach((item) => {
+          const node = item.querySelector<HTMLElement>('[data-principle-node]')!.getBoundingClientRect();
+          const at = vertical.matches
+            ? (node.top + node.height / 2 - line.top) / Math.max(1, line.height)
+            : (node.left + node.width / 2 - line.left) / Math.max(1, line.width);
+          item.classList.toggle('is-reached', progress >= at - 0.01);
+        });
+
+        const words = team.getBoundingClientRect();
+        team.style.setProperty('--q', clamp((vh * 0.88 - words.top) / (words.height + vh * 0.38)).toFixed(3));
+      };
+
+      const kick = () => {
+        if (near && !frame) frame = requestAnimationFrame(update);
+      };
+      new IntersectionObserver(([entry]) => {
+        near = entry.isIntersecting;
+        kick();
+      }, { rootMargin: '25% 0px' }).observe(how);
+      window.addEventListener('scroll', kick, { passive: true });
+      window.addEventListener('resize', kick, { passive: true });
+      update();
+
+      // Each figure counts up once, the first time it comes into view.
+      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+      how.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        const match = /^(\d+)(.*)$/.exec(el.dataset.count ?? '');
+        if (!match || Number(match[1]) < 10) return;
+        const target = Number(match[1]);
+        const suffix = match[2];
+        el.textContent = `0${suffix}`;
+        const io = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          io.disconnect();
+          const start = performance.now();
+          const step = (now: number) => {
+            const t = Math.min(1, (now - start) / 1400);
+            el.textContent = `${Math.round(target * ease(t))}${suffix}`;
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }, { threshold: 0.8 });
+        io.observe(el);
+      });
+    }
   }
 </script>

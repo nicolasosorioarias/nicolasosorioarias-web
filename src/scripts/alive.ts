@@ -33,7 +33,7 @@ const MAGNET = [
   '.brand',
 ].join(',');
 
-const TITLES = '.section-head h2, .closing__title, .case-study h1';
+const TITLES = '.section-head h2, .closing__title, .case-study h1, .stat__value';
 
 type Tracked = { el: HTMLElement; visible: boolean };
 
