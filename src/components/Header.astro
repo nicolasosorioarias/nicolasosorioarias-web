@@ -23,7 +23,8 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
   <div class="capsule">
     <a class="brand" href={home ? home : '#top'} aria-label={nav.home}>
       <Logo />
-      <span>{hero.name}</span>
+      <span class="brand__rule" aria-hidden="true"></span>
+      <span class="brand__name">{hero.name}</span>
     </a>
 
     <nav class="primary-nav" aria-label={nav.label} data-primary-nav>
@@ -125,6 +126,12 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
     text-decoration: none;
     white-space: nowrap;
     border-radius: 999px;
+  }
+
+  .brand__rule {
+    width: 1px;
+    height: 18px;
+    background: rgb(91 140 255 / 0.45);
   }
 
   .primary-nav {
@@ -341,9 +348,29 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
     }
   }
 
-  @media (max-width: 359px) {
-    .brand span {
+  /* Phones: the lockup tightens so the Menu button always fits; the narrowest keep the mark alone. */
+  @media (max-width: 413px) {
+    .brand {
+      gap: 7px;
+      font-size: 0.875rem;
+    }
+
+    .brand :global(.logo) {
+      height: 22px;
+    }
+
+    .brand__rule {
       display: none;
+    }
+  }
+
+  @media (max-width: 389px) {
+    .brand__name {
+      display: none;
+    }
+
+    .brand :global(.logo) {
+      height: 26px;
     }
   }
 </style>

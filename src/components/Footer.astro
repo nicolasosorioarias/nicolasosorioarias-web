@@ -2,7 +2,7 @@
 // Colophon: live local time in Bogotá, what Nicolás does outside of code, the build line and
 // a back-to-top that sends a pulse up the Trace line. A large outline of the N closes the brand.
 import Icon from './Icon.astro';
-import { ICON_NODES } from '../lib/logo.mjs';
+import { NETWORK_NODES, NETWORK_PATH, wordmarkSvg } from '../lib/logo.mjs';
 import type { Content } from '../i18n';
 
 interface Props {
@@ -19,13 +19,13 @@ const built = new Date();
 const updated = new Intl.DateTimeFormat(meta.lang === 'es' ? 'es-CO' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'America/Bogota' }).format(built);
 const updatedIso = built.toISOString().slice(0, 7);
 const hobbyIcons = ['dumbbell', 'headphones', 'bowl'] as const;
-const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
+const footerMark = wordmarkSvg({ id: 'footer-nico', n: 5, label: '' });
 ---
 
 <footer class="colophon">
   <svg class="colophon__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <path d={nPath} fill="none" stroke="currentColor" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"></path>
-    {ICON_NODES.map((node, i) => <circle cx={node.x} cy={node.y} r="1.6" class:list={{ hazel: i === ICON_NODES.length - 1 }} />)}
+    <path d={NETWORK_PATH} fill="none" stroke="currentColor" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"></path>
+    {NETWORK_NODES.map((node, i) => <circle cx={node.x} cy={node.y} r="1.6" class:list={{ live: i === NETWORK_NODES.length - 1 }} />)}
   </svg>
 
   <div class="container colophon__inner">
@@ -78,10 +78,7 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
 
     <div class="bar">
       <p class="bar__brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d={nPath} fill="none" stroke="#5B8CFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
-          {ICON_NODES.map((node) => <circle cx={node.x} cy={node.y} r={node.r} fill={node.color} />)}
-        </svg>
+        <span class="bar__mark" set:html={footerMark} />
         <span>{hero.name}</span>
       </p>
       <p>{site.updatedLabel}: <time datetime={updatedIso}>{updated}</time></p>
@@ -122,8 +119,8 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
     stroke-width: 0.35;
   }
 
-  .colophon__mark circle.hazel {
-    stroke: rgb(157 186 106 / 0.45);
+  .colophon__mark circle.live {
+    stroke: rgb(47 217 160 / 0.5);
   }
 
   .colophon__inner {
@@ -382,9 +379,16 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
     font-weight: 600;
   }
 
-  .bar__brand svg {
-    width: 28px;
-    height: 28px;
+  .bar__mark {
+    display: block;
+    height: 24px;
+    aspect-ratio: 188 / 80;
+  }
+
+  .bar__mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .bar__top {

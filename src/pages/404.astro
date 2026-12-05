@@ -4,17 +4,16 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { getContent } from '../i18n';
-import { ICON_NODES, COLORS } from '../lib/logo.mjs';
+import { NETWORK_NODES, NETWORK_PATH, COLORS } from '../lib/logo.mjs';
 
 const t = getContent('en');
-const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
 ---
 
 <Base locale="en" t={t} notFound title="Page not found · Nicolás Osorio">
   <main id="main" class="lost" tabindex="-1">
     <svg class="lost__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path d={nPath} fill="none" stroke={COLORS.blue} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"></path>
-      {ICON_NODES.map((node, i) => <circle cx={node.x} cy={node.y} r={node.r * 0.7} fill={i === ICON_NODES.length - 1 ? 'none' : COLORS.blue} stroke={i === ICON_NODES.length - 1 ? COLORS.hazel : 'none'} stroke-width="1" />)}
+      <path d={NETWORK_PATH} fill="none" stroke={COLORS.blue} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"></path>
+      {NETWORK_NODES.map((node, i) => <circle cx={node.x} cy={node.y} r={node.r * 0.7} fill={i === NETWORK_NODES.length - 1 ? 'none' : COLORS.blue} stroke={i === NETWORK_NODES.length - 1 ? COLORS.node : 'none'} stroke-width="1" />)}
     </svg>
 
     <p class="lost__code" aria-hidden="true">404</p>

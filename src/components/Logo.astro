@@ -1,117 +1,88 @@
 ---
-// Header mark "A · Signal". On hover or keyboard focus of the parent link (.brand) a light
-// signal travels the N node to node (~600 ms) and each node pulses as it arrives.
-// Transform and opacity only; reduced motion keeps a static highlight.
-import { COLORS, NODES, PATH, STROKE } from '../lib/logo.mjs';
+// Header mark: the "Nico" wordmark (src/lib/logo.mjs). On first paint the scan lines draw in
+// from the left and the live node lands on the i. On hover or keyboard focus of the parent link
+// (.brand) the bright scan line sweeps down through the letters and the node pulses.
+// Transform and opacity only; reduced motion shows the finished mark with no motion.
+import { scanLines, wordmarkSvg } from '../lib/logo.mjs';
 
-// Segment lengths decide when the signal reaches each node (keyframe offsets).
-const lengths = NODES.slice(1).map((node, i) => Math.hypot(node.x - NODES[i].x, node.y - NODES[i].y));
-const total = lengths.reduce((sum, length) => sum + length, 0);
-const arrivals = lengths.reduce<number[]>((acc, length) => [...acc, (acc.at(-1) ?? 0) + length / total], [0]);
-const DURATION = 600;
+const LINES = 5;
+const ACCENT = 2;
+const svg = wordmarkSvg({ id: 'brand-nico', n: LINES, accent: ACCENT, label: '', anim: true });
+// The sweep starts just above the letters and ends on the scan line's resting place.
+const scan = scanLines(11, 85, LINES)[ACCENT];
+const sweep = `${(11 - scan.y - scan.h).toFixed(1)}px`;
 ---
 
-<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path d={PATH} fill="none" stroke={COLORS.blue} stroke-width={STROKE} stroke-linecap="round" stroke-linejoin="round"></path>
-  {
-    NODES.map((node, i) => (
-      <circle
-        class="logo__node"
-        cx={node.x}
-        cy={node.y}
-        r={node.r}
-        fill={node.color}
-        stroke={COLORS.navy}
-        stroke-width="1.2"
-        style={`--arrive: ${Math.round(arrivals[i] * DURATION)}ms`}
-      />
-    ))
-  }
-  <g class="logo__signal">
-    <circle r="3.6" fill="#A9C4FF" opacity="0.35"></circle>
-    <circle r="1.7" fill="#F4F7FD"></circle>
-  </g>
-</svg>
+<span class="logo" style={`--sweep: ${sweep}`} set:html={svg} />
 
-<style
-  define:vars={{
-    x0: `${NODES[0].x}px`,
-    y0: `${NODES[0].y}px`,
-    x1: `${NODES[1].x}px`,
-    y1: `${NODES[1].y}px`,
-    x2: `${NODES[2].x}px`,
-    y2: `${NODES[2].y}px`,
-    x3: `${NODES[3].x}px`,
-    y3: `${NODES[3].y}px`,
-    duration: `${DURATION}ms`,
-  }}
->
+<style>
   .logo {
-    width: 26px;
+    display: block;
     height: 26px;
+    aspect-ratio: 188 / 80;
+  }
+
+  .logo :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
     overflow: visible;
   }
 
-  .logo__node {
+  .logo :global(.logo__bar),
+  .logo :global(.logo__node) {
     transform-box: fill-box;
+  }
+
+  .logo :global(.logo__bar) {
+    transform-origin: left center;
+  }
+
+  .logo :global(.logo__node) {
     transform-origin: center;
   }
 
-  .logo__signal {
-    opacity: 0;
-    transform: translate(var(--x0), var(--y0));
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    :global(.brand:hover) .logo__signal,
-    :global(.brand:focus-visible) .logo__signal {
-      animation: logo-travel var(--duration) cubic-bezier(0.45, 0, 0.55, 1) both;
+    .logo :global(.logo__bar) {
+      animation: logo-draw 640ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms + 120ms) both;
     }
 
-    :global(.brand:hover) .logo__node,
-    :global(.brand:focus-visible) .logo__node {
-      animation: logo-pulse 260ms ease-out both;
-      animation-delay: var(--arrive);
+    .logo :global(.logo__node) {
+      animation: logo-land 460ms cubic-bezier(0.3, 1.6, 0.5, 1) 620ms both;
+    }
+
+    :global(.brand:hover) .logo :global(.logo__scan),
+    :global(.brand:focus-visible) .logo :global(.logo__scan) {
+      animation: logo-sweep 720ms cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    :global(.brand:hover) .logo :global(.logo__node),
+    :global(.brand:focus-visible) .logo :global(.logo__node) {
+      animation: logo-pulse 360ms ease-out 560ms both;
     }
   }
 
-  /* Reduced motion: no travel; the signal simply appears, lit, on the final node. */
-  @media (prefers-reduced-motion: reduce) {
-    :global(.brand:hover) .logo__signal,
-    :global(.brand:focus-visible) .logo__signal {
-      opacity: 1;
-      transform: translate(var(--x3), var(--y3));
+  @keyframes logo-draw {
+    from {
+      transform: scaleX(0);
     }
   }
 
-  /* 30% and 70% are where the signal reaches the 2nd and 3rd node: the segment
-     lengths 16, 21.3 and 16 units of the N (see `arrivals` above). */
-  @keyframes logo-travel {
-    0% {
-      opacity: 0;
-      transform: translate(var(--x0), var(--y0));
+  @keyframes logo-land {
+    from {
+      transform: scale(0);
     }
-    8% {
-      opacity: 1;
-    }
-    30% {
-      transform: translate(var(--x1), var(--y1));
-    }
-    70% {
-      transform: translate(var(--x2), var(--y2));
-    }
-    92% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--x3), var(--y3));
+  }
+
+  @keyframes logo-sweep {
+    from {
+      transform: translateY(var(--sweep));
     }
   }
 
   @keyframes logo-pulse {
     50% {
-      transform: scale(1.3);
+      transform: scale(1.35);
     }
   }
 </style>

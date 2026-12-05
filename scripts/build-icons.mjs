@@ -5,9 +5,9 @@
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { markSvg } from '../src/lib/logo.mjs';
+import { iconSvg } from '../src/lib/logo.mjs';
 
-const png = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / 32) * 2 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+const png = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / 64) * 2 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
 
 /** ICO container holding PNG images (supported by every current browser). */
 function ico(images) {
@@ -35,8 +35,9 @@ function ico(images) {
 
 await mkdir('public/icons', { recursive: true });
 
-// Favicons and app icons use the bolder icon geometry; the header keeps the finer mark.
-const tile = markSvg({ background: true, icon: true });
+// Favicons are solid (scan lines turn to mush at 16 px); app icons keep the scan lines.
+const tile = iconSvg({ n: 1, id: 'fav' });
+const app = iconSvg({ n: 6, id: 'app' });
 await writeFile('public/favicon.svg', `${tile}\n`);
 
 await writeFile(
@@ -48,12 +49,12 @@ await writeFile(
 );
 
 // iOS rounds the corners itself, so the touch icon is a full-bleed tile.
-await writeFile('public/apple-touch-icon.png', await png(markSvg({ fullBleed: true, scale: 0.7, icon: true }), 180));
+await writeFile('public/apple-touch-icon.png', await png(iconSvg({ n: 6, fullBleed: true, scale: 0.66, id: 'touch' }), 180));
 
 for (const size of [192, 512]) {
-  await writeFile(`public/icons/icon-${size}.png`, await png(tile, size));
+  await writeFile(`public/icons/icon-${size}.png`, await png(app, size));
   // Maskable: the mark stays inside the 80% safe zone of any mask shape.
-  await writeFile(`public/icons/maskable-${size}.png`, await png(markSvg({ fullBleed: true, scale: 0.62, icon: true }), size));
+  await writeFile(`public/icons/maskable-${size}.png`, await png(iconSvg({ n: 6, fullBleed: true, scale: 0.56, id: 'mask' }), size));
 }
 
 console.log('Icons written to public/');

@@ -7,7 +7,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import sharp from 'sharp';
-import { markSvg } from '../src/lib/logo.mjs';
+import { wordmarkSvg } from '../src/lib/logo.mjs';
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -32,7 +32,7 @@ const sora = await dataUri('node_modules/@fontsource-variable/sora/files/sora-la
 const soraExt = await dataUri('node_modules/@fontsource-variable/sora/files/sora-latin-ext-wght-normal.woff2', 'font/woff2');
 const plex = await dataUri('node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2', 'font/woff2');
 
-const mark = markSvg({ size: 40 });
+const mark = wordmarkSvg({ id: 'og-nico', n: 5, label: '' });
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function page(t) {
@@ -54,8 +54,8 @@ function page(t) {
     .stackline { margin-top: 10px; color: #B8C6E0; font: 500 18px Plex; letter-spacing: .02em; }
     .headline { margin-top: 28px; color: #F4F7FD; font-size: 38px; font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
     .key { color: #A9C4FF; }
-    .site { position: absolute; left: 72px; bottom: 56px; display: flex; align-items: center; gap: 14px; color: #B8C6E0; font: 500 18px Plex; letter-spacing: .04em; }
-    .site svg { display: block; }
+    .site { position: absolute; left: 72px; bottom: 56px; display: flex; align-items: center; gap: 18px; color: #B8C6E0; font: 500 18px Plex; letter-spacing: .04em; }
+    .site svg { display: block; height: 40px; width: auto; aspect-ratio: 188 / 80; }
   </style></head><body>
     <img src="${still}" alt="">
     <div class="shade"></div><div class="light"></div>
