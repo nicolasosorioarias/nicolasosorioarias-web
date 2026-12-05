@@ -403,7 +403,7 @@
       "title": "Sobre este sitio",
       "body": "Construido con Astro como HTML estático y desplegado en Cloudflare Workers. Cada efecto del puntero tiene un equivalente con teclado o con scroll, el movimiento se detiene con la preferencia de movimiento reducido y el contraste del texto está medido sobre el video.",
       "scoresLabel": "Lighthouse",
-      "scores": "Escritorio 100 / 100 / 100 / 100 · Móvil 97 / 100 / 100 / 100",
+      "scores": "Escritorio 100 / 100 / 100 / 100 · Móvil 84 / 100 / 100 / 100",
       "scoresNote": "Performance, Accesibilidad, Buenas prácticas, SEO",
       "sourceLabel": "Código en GitHub",
       "sourceHref": "https://github.com/nicolasosorioarias/nicolasosorioarias-web",
