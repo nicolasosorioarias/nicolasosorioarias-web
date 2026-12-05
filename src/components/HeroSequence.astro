@@ -55,6 +55,7 @@ const poster = (variant: typeof desktop) =>
       <div class="hs__intro" data-hs-intro>
         <h1 id="hero-name">{hero.name}</h1>
         <p class="hs__role label">{heroV2.role}</p>
+        <p class="hs__stackline">{heroV2.stackLine}</p>
         <p class="hs__headline">
           {heroV2.headline.before}<span class="key">{heroV2.headline.highlight.split(' ').map((word, index) => (<>{index > 0 && ' '}<span class="nowrap">{word}</span></>))}</span>{heroV2.headline.after}
         </p>
@@ -221,10 +222,19 @@ const poster = (variant: typeof desktop) =>
     letter-spacing: 0.16em;
   }
 
+  .hs__stackline {
+    margin-top: 0.5rem;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    letter-spacing: 0.02em;
+  }
+
   .hs__headline {
     margin-top: 1.5rem;
     color: var(--text);
-    font-size: clamp(2.25rem, 1.3rem + 3vw, 3.75rem);
+    max-width: 13em;
+    font-size: clamp(1.85rem, 1.2rem + 1.9vw, 2.75rem);
     font-weight: 600;
     line-height: 1.04;
     letter-spacing: -0.035em;

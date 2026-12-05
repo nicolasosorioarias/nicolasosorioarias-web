@@ -2,9 +2,9 @@
   "meta": {
     "lang": "en",
     "locale": "en_US",
-    "title": "Nicolás Osorio · Senior Software Engineer, Full-Stack & AI Product",
-    "description": "I take products from idea to production, designing, building and leading them end to end, and I bring AI into them where it creates real value for the business and the people who use it.",
-    "ogImageAlt": "Nicolás Osorio, Senior Full-Stack & AI Product Engineer: designing, building and leading AI-powered products end to end",
+    "title": "Nicolás Osorio · Senior Full-Stack Software Engineer",
+    "description": "Nicolás Osorio, Senior Full-Stack Software Engineer in Bogotá. TypeScript, React, Node.js and Python, with 7+ years building web products, remote or hybrid.",
+    "ogImageAlt": "Nicolás Osorio, Senior Full-Stack Software Engineer: TypeScript, React, Node.js, Python",
     "alternateLocale": "es_CO"
   },
   "nav": {
@@ -50,11 +50,11 @@
   },
   "hero": {
     "name": "Nicolás Osorio",
-    "role": "Senior Full-Stack & AI Product Engineer",
+    "role": "Senior Full-Stack Software Engineer",
     "opening": {
-      "before": "I take products from idea to production, designing, building and leading them end to end, and ",
-      "highlight": "I bring AI into them where it creates real value",
-      "after": " for the business and the people who use it."
+      "before": "7+ years building web products, 5 of them at Blackboard, ",
+      "highlight": "a learning platform serving 100M+ users",
+      "after": " in 70 countries."
     },
     "portraitAlt": "Portrait of Nicolás Osorio",
     "ctaProjects": "View projects",
@@ -66,29 +66,30 @@
     "ctaContact": "Contact",
     "differentiatorsLabel": "Differentiators",
     "differentiators": [
-      "AI product features",
       "Performance at scale",
-      "Accessible by design"
+      "Accessible by design",
+      "AI where it adds value"
     ]
   },
   "heroV2": {
-    "role": "Senior Full-Stack & AI Product Engineer",
+    "role": "Senior Full-Stack Software Engineer",
     "headline": {
-      "before": "Designing, building and leading ",
-      "highlight": "AI-powered products",
-      "after": " end to end"
+      "before": "I build and ship ",
+      "highlight": "web product features",
+      "after": " end to end, with performance and accessibility built in."
     },
     "stillAlt": "Nicolás Osorio in close-up, surrounded by a glowing network of connected nodes",
-    "sequenceLabel": "Video portrait: the camera moves in on Nicolás while blue particles connect into a network of nodes"
+    "sequenceLabel": "Video portrait: the camera moves in on Nicolás while blue particles connect into a network of nodes",
+    "stackLine": "TypeScript · React · Node.js · Python"
   },
   "numbers": {
     "title": "About",
-    "context": "For 5+ years at Blackboard Anthology, I built for a learning platform, contributing to end-to-end projects in assessment and content authoring.",
+    "context": "7+ years building web products, 5 of them at Blackboard (Anthology), a learning platform serving 100M+ users in 70 countries, where I contributed to 50+ end-to-end projects.",
     "items": [
       {
         "value": 7,
         "suffix": "+",
-        "label": "years building product"
+        "label": "years building web products"
       },
       {
         "value": 100,
@@ -106,11 +107,11 @@
         "label": "countries served"
       }
     ],
-    "lead": "A senior full-stack engineer who takes AI-powered products from idea to production, with experience proven at the scale of 100M+ users.",
+    "lead": "A senior full-stack software engineer building web products in TypeScript, React, Node.js and Python.",
     "facts": [
-      "Based in Bogotá, Colombia",
-      "Open to international remote",
-      "English and Spanish"
+      "Bogotá, Colombia · UTC-5, overlaps US Eastern",
+      "Remote or hybrid",
+      "English: professional working proficiency (B2)"
     ]
   },
   "projects": {
@@ -122,17 +123,72 @@
       "result": "Result",
       "stack": "Stack",
       "external": "opens in a new tab",
-      "private": "Internal demo, no public link"
+      "private": "Internal prototype, no public link"
     },
     "items": [
       {
+        "id": "assessment-ai",
+        "title": "AI-assisted assessment authoring",
+        "org": "Blackboard (Anthology)",
+        "problem": "The company's innovation program explored how AI could help instructors author assessments.",
+        "built": "A working GPT-based prototype: question generation from course context with selectable difficulty, text enhancement and suggested grading feedback, with instructor approval before any change is applied. Built in React and integrated with the existing Angular views.",
+        "result": "A working prototype, later handed over to another team to develop the AI features.",
+        "stack": [
+          "React",
+          "Angular",
+          "OpenAI GPT"
+        ],
+        "link": null,
+        "period": "2020–2026",
+        "image": null
+      },
+      {
+        "id": "easymail",
+        "title": "Easymail, as the sole developer",
+        "org": "Fusepong",
+        "problem": "A shipping-management platform needed a backend, a web back office and an iOS and Android app.",
+        "built": "All three, as the only developer: a backend in Ruby on Rails with PostgreSQL, a web back office in Vue.js and an iOS and Android app with Cordova and Firebase. I also built Fusecurity, a guard-monitoring platform with push notifications and geolocation.",
+        "result": "Built and launched in 70 days.",
+        "stack": [
+          "Ruby on Rails",
+          "PostgreSQL",
+          "Vue.js",
+          "Cordova",
+          "Firebase"
+        ],
+        "link": null,
+        "period": "2019–2020",
+        "image": null
+      },
+      {
+        "id": "sportlife",
+        "title": "ML segmentation for Sportlife",
+        "org": "Fusepong",
+        "problem": "Sportlife, a Chilean gym chain, needed its booking platform to segment customers for targeted campaigns.",
+        "built": "A customer segmentation system with preference prediction in Python (scikit-learn), alongside a booking module, fingerprint access control and a targeted-campaign system.",
+        "result": "Customer segments with predicted preferences feeding the targeted-campaign system.",
+        "stack": [
+          "Python",
+          "scikit-learn"
+        ],
+        "link": null,
+        "period": "2019–2020",
+        "image": null
+      },
+      {
         "id": "servicios-informaticos",
-        "title": "AI assistant for Servicios Informáticos",
-        "org": "Freelance",
-        "problem": "A B2B services company needed its website to generate qualified inbound leads.",
-        "built": "Led end-to-end delivery of the corporate site (discovery, information architecture, design system and development) and an AI assistant built on Claude that answers visitors' questions from the site's own content and pre-drafts their WhatsApp message.",
-        "result": "The assistant is active for every visitor and turns questions into pre-drafted WhatsApp leads, one tap away from contacting the business.",
-        "stack": [],
+        "title": "Corporate site and rules-based assistant for Servicios Informáticos",
+        "org": "Independent Software Consulting",
+        "problem": "Servicios Informáticos, an IT infrastructure company founded in 1993, needed a corporate B2B website that brings in leads.",
+        "built": "The corporate site from start to finish (requirements discovery, information architecture, design system, and a front end in HTML, CSS and JavaScript with GSAP animations and a PHP lead form) and a rules-based site assistant: keyword intent matching over client-approved answers, at zero per-query cost.",
+        "result": "Questions the assistant cannot answer reach the business on WhatsApp as leads.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "GSAP",
+          "PHP"
+        ],
         "link": {
           "href": "https://serviciosinformaticos.com.co",
           "label": "serviciosinformaticos.com.co"
@@ -142,55 +198,19 @@
           "src": "/assets/projects/servicios-informaticos",
           "width": 960,
           "height": 2400,
-          "alt": "Homepage of serviciosinformaticos.com.co, the site with the AI assistant"
+          "alt": "Homepage of serviciosinformaticos.com.co, the corporate site with the rules-based assistant"
         }
-      },
-      {
-        "id": "assessment-ai",
-        "title": "AI-assisted assessment authoring",
-        "org": "Blackboard Anthology · Prototype",
-        "problem": "Instructors needed a faster way to build assessments targeted to a specific topic or class.",
-        "built": "On my own initiative, a working AI feature powered by GPT that helps instructors generate questions from a topic or an existing question bank, improve their texts and get suggested grading feedback.",
-        "result": "A working end-to-end demo inside a platform serving 100M+ users.",
-        "stack": [],
-        "link": null,
-        "period": "2020–2026",
-        "image": null
       },
       {
         "id": "rosita-store",
         "title": "Rosita Store platform",
-        "org": "Freelance",
+        "org": "Independent Software Consulting",
         "problem": "The business's original e-commerce site went down, taking its online sales with it.",
-        "built": "A rebuilt e-commerce platform on new infrastructure, plus internal tooling and operational databases that automate the business's commercial processes.",
-        "result": "Restored the business's online sales.",
+        "built": "A rebuilt e-commerce platform on new infrastructure, plus internal tools and operational databases that automate its commercial processes.",
+        "result": "Restored the online sales operation.",
         "stack": [],
         "link": null,
         "period": "2026",
-        "image": null
-      },
-      {
-        "id": "sportlife",
-        "title": "ML segmentation for Sportlife",
-        "org": "Fusepong",
-        "problem": "A Chilean gym chain wanted to expand customer retention.",
-        "built": "A client-data-driven segmentation system with ML-based preference prediction, feeding a targeted-campaign system, alongside a full booking module and fingerprint access control.",
-        "result": "Retention campaigns targeted by ML-predicted customer preferences.",
-        "stack": [],
-        "link": null,
-        "period": "2019–2020",
-        "image": null
-      },
-      {
-        "id": "easymail",
-        "title": "Easymail, as the sole developer",
-        "org": "Fusepong",
-        "problem": "A shipping-management platform needed a backend, a web back office and an iOS/Android app.",
-        "built": "All three, as the only developer, alongside Fusecurity, a guard-post monitoring platform with push notifications and geolocation.",
-        "result": "Shipped in 30 days.",
-        "stack": [],
-        "link": null,
-        "period": "2019–2020",
         "image": null
       }
     ]
@@ -200,37 +220,40 @@
     "items": [
       {
         "period": "May 2026 – Present",
-        "org": "Freelance",
-        "role": "Full-Stack & AI Developer · Technical Consultant",
+        "org": "Independent Software Consulting",
+        "role": "Full-Stack Developer and Technical Consultant",
         "current": true,
         "points": [
-          "Built and shipped an AI assistant (Claude) for the Servicios Informáticos website that answers visitor questions from the site's own content and pre-drafts a WhatsApp message.",
-          "Rebuilt Rosita Store's e-commerce platform on new infrastructure after the original site went down, and built the internal tooling that automates its commercial processes.",
-          "Embedded agentic AI coding tools (Claude Code) across the full project lifecycle, cutting delivery time versus a traditional workflow."
+          "Delivered the corporate B2B website of Servicios Informáticos, an IT infrastructure company founded in 1993, from start to finish: requirements discovery, information architecture, design system, and a front end in HTML, CSS and JavaScript with GSAP animations and a PHP lead form.",
+          "Built a rules-based site assistant (keyword intent matching, client-approved answers, zero per-query cost) that routes unmatched questions to WhatsApp as leads.",
+          "Rebuilt the e-commerce platform of Rosita Store on new infrastructure after the original site went down, restoring the online sales operation, and built internal tools and operational databases that automate its commercial processes.",
+          "Run spec-driven, AI-assisted development with Claude Code on every project: one master specification drives implementation, code review and documentation."
         ]
       },
       {
         "period": "Dec 2020 – May 2026",
-        "org": "Blackboard Anthology",
+        "org": "Blackboard (Anthology)",
         "role": "Mid-Senior Software Engineer",
         "current": false,
         "points": [
-          "Contributed to 50+ end-to-end projects on a global learning platform serving 100M+ users across 70 countries, owning scope, planning and full-stack implementation on the projects I led.",
-          "Designed and prototyped, on my own initiative, a working GPT-powered assessment-authoring feature.",
-          "Contributed to major improvements to the platform's Rich Text Editor, the core authoring component used by every student and instructor.",
-          "Became the team's go-to engineer for performance and accessibility (WCAG, Section 508), and turned both into everyday standards.",
-          "Promoted from Junior to Mid-Senior Engineer within the first year."
+          "Contributed to 50+ end-to-end projects on a global learning platform serving 100M+ registered users across 70 countries and nearly 1,000 institutions, owning scope, ticket planning and full-stack implementation (TypeScript, React, Angular, Node.js, Java) on the projects I led, in a distributed Agile team of up to 6 engineers plus QA and Scrum Master.",
+          "Built features for the Rich Text Editor, the core content-authoring component used by every student and instructor, and for the annotation and grading system of the document viewer.",
+          "Owned performance testing for every project the team delivered, running performance test suites in Python (pytest) and presenting degradation metrics to the performance SME and the team in Definition of Done reviews.",
+          "Drove accessibility compliance (WCAG, Section 508) for higher-education and government customers, testing delivered features with screen readers and fixing issues to meet best practices.",
+          "Built a working GPT-based prototype in the company's innovation program for AI-assisted assessment authoring, in React integrated with existing Angular views, later handed over to another team to develop the AI features.",
+          "Reviewed teammates' pull requests daily and presented delivered work in English in Definition of Done reviews, value-stream sessions and company demos.",
+          "Wrote unit tests with Jest and used Docker, Kubernetes and Jenkins to build and run test instances of the platform."
         ]
       },
       {
         "period": "Jan 2019 – Jul 2020",
         "org": "Fusepong",
-        "role": "Full-Stack Developer & Project Lead",
+        "role": "Full-Stack Developer and Project Lead",
         "current": false,
         "points": [
-          "Designed and implemented ML-based customer segmentation (scikit-learn) for Sportlife, a Chilean gym chain, feeding targeted retention campaigns.",
-          "Shipped Easymail as the sole developer: backend, web back office and iOS/Android app.",
-          "Deployed and administered AWS infrastructure (EC2, S3) across three production products."
+          "Built and launched Easymail, a shipping-management platform, as the sole developer in 70 days: backend in Ruby on Rails with PostgreSQL, web back office in Vue.js, and an iOS and Android app with Cordova and Firebase; also built Fusecurity, a guard-monitoring platform with push notifications and geolocation.",
+          "Built a customer segmentation system with preference prediction in Python (scikit-learn) for the booking platform of Sportlife, a Chilean gym chain, alongside a booking module, fingerprint access control and a targeted-campaign system.",
+          "Deployed and administered AWS infrastructure (EC2, S3) with Docker and Jenkins across three production products."
         ]
       }
     ]
@@ -239,16 +262,16 @@
     "title": "How I work",
     "items": [
       {
-        "title": "AI product features",
-        "body": "I bring AI into products where it creates real value. On my own initiative I prototyped a GPT-powered authoring feature at Blackboard; today I ship assistants built on Claude, and I use Claude Code from spec to implementation, review and documentation."
-      },
-      {
         "title": "Performance at scale",
-        "body": "Five years building for a platform serving 100M+ users across 70 countries. I tested the performance of every project I delivered and presented degradation metrics in Definition of Done reviews."
+        "body": "Five years building for a platform serving 100M+ users across 70 countries. I owned performance testing for every project the team delivered, with test suites in Python (pytest), and presented degradation metrics in Definition of Done reviews."
       },
       {
         "title": "Accessible by design",
-        "body": "I became the team's go-to engineer for accessibility (WCAG, Section 508), testing features with screen readers and turning best practices into everyday standards. This site scores 100 on Lighthouse accessibility."
+        "body": "I drove accessibility compliance (WCAG, Section 508) for higher-education and government customers, testing features with screen readers and fixing issues to meet best practices. This site scores 100 on Lighthouse accessibility."
+      },
+      {
+        "title": "AI where it adds value",
+        "body": "At Blackboard I built a working GPT-based prototype for AI-assisted assessment authoring, with instructor approval before any change is applied. Every day I work with spec-driven, AI-assisted development in Claude Code: one master specification drives implementation, code review and documentation."
       }
     ],
     "teamLabel": "What I bring to a team",
@@ -256,21 +279,88 @@
   },
   "stack": {
     "title": "Stack",
-    "items": [
-      "React",
-      "Vue",
-      "Node.js",
-      "TypeScript",
-      "Java",
-      "Python",
-      "Ruby on Rails",
-      "AWS",
-      "Claude Code"
+    "groups": [
+      {
+        "title": "Languages",
+        "items": [
+          "TypeScript",
+          "JavaScript",
+          "Python",
+          "Java",
+          "SQL",
+          "Ruby",
+          "HTML5",
+          "CSS3"
+        ]
+      },
+      {
+        "title": "Frontend",
+        "items": [
+          "React",
+          "Angular",
+          "Vue.js",
+          "Component architecture",
+          "Responsive design",
+          "Accessibility (WCAG, Section 508, ARIA)"
+        ]
+      },
+      {
+        "title": "Backend",
+        "items": [
+          "Node.js",
+          "REST APIs",
+          "Microservices",
+          "Ruby on Rails",
+          "Background jobs (Sidekiq, Redis)"
+        ]
+      },
+      {
+        "title": "Databases",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "Oracle",
+          "SQL Server",
+          "Redis",
+          "Firebase"
+        ]
+      },
+      {
+        "title": "Cloud and DevOps",
+        "items": [
+          "AWS (EC2, S3)",
+          "Docker",
+          "Kubernetes",
+          "Jenkins",
+          "CI/CD",
+          "Git",
+          "GitHub",
+          "Cloudflare"
+        ]
+      },
+      {
+        "title": "Testing and quality",
+        "items": [
+          "Jest",
+          "pytest",
+          "Performance testing",
+          "Code review"
+        ]
+      },
+      {
+        "title": "AI",
+        "items": [
+          "AI-assisted development (Claude Code, GitHub Copilot)",
+          "Prompt design",
+          "LLM feature prototyping (OpenAI GPT)",
+          "Machine learning with scikit-learn"
+        ]
+      }
     ]
   },
   "contact": {
     "title": "Let's build something that matters.",
-    "body": "I'm looking for a senior full-stack or AI product engineering role in a remote, product-driven company where I can own an area end to end, ideally in a product with real impact on people's lives.",
+    "body": "I'm looking for a senior full-stack engineering role, remote or hybrid, in a product-driven company where I can own an area end to end, ideally in a product with real impact on people's lives.",
     "emailLabel": "Email",
     "email": "nicolas7osorio@gmail.com",
     "copy": "Copy email",

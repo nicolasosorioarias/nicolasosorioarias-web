@@ -51,7 +51,8 @@ function page(t) {
     .copy { position: absolute; left: 72px; top: 92px; width: 600px; }
     h1 { color: #F4F7FD; font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
     .role { margin-top: 18px; color: #8AB8FF; font: 500 16px Plex; letter-spacing: .16em; text-transform: uppercase; }
-    .headline { margin-top: 30px; color: #F4F7FD; font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+    .stackline { margin-top: 10px; color: #B8C6E0; font: 500 18px Plex; letter-spacing: .02em; }
+    .headline { margin-top: 28px; color: #F4F7FD; font-size: 38px; font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
     .key { color: #A9C4FF; }
     .site { position: absolute; left: 72px; bottom: 56px; display: flex; align-items: center; gap: 14px; color: #B8C6E0; font: 500 18px Plex; letter-spacing: .04em; }
     .site svg { display: block; }
@@ -61,6 +62,7 @@ function page(t) {
     <div class="copy">
       <h1>${escape(hero.name)}</h1>
       <p class="role">${escape(heroV2.role)}</p>
+      <p class="stackline">${escape(heroV2.stackLine)}</p>
       <p class="headline">${escape(heroV2.headline.before)}<span class="key">${escape(heroV2.headline.highlight)}</span>${escape(heroV2.headline.after)}</p>
     </div>
     <p class="site">${mark}${SITE_LABEL}</p>

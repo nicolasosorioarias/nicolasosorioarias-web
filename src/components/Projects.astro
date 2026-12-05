@@ -19,6 +19,8 @@ const steps = (project: Project) => [
   { key: 'result', label: labels.result, text: project.result },
 ];
 const hasStack = (project: Project) => project.stack.length > 0;
+// Internal work has no public link; say so instead of leaving the slot empty.
+const isPrivate = (project: Project) => !project.link && project.id === 'assessment-ai';
 
 // Share of the screenshot that scrolls past the 4:3 frame on hover.
 const frameScroll = (image: NonNullable<Project['image']>) => {
@@ -35,22 +37,22 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
       <p>{projects.intro}</p>
     </div>
 
-    <article class="case case--lead corners" aria-labelledby={`case-${lead.id}`} data-spotlight data-case data-reveal>
+    <article class:list={['case case--lead corners', { 'case--text': !lead.image }]} aria-labelledby={`case-${lead.id}`} data-spotlight data-case data-reveal>
       <span class="spot" aria-hidden="true"><span class="spot__glow"></span></span>
 
       <div class="case__copy">
         <header class="case__head">
           <h3 id={`case-${lead.id}`}>{lead.title}</h3>
           <p class="case__meta">{lead.org} · {lead.period}</p>
-          {
-            lead.link && (
-              <a class="case__link" href={lead.link.href} target="_blank" rel="noopener">
-                <span class="signal-link">{lead.link.label}</span>
-                <Icon name="arrow-up-right" />
-                <span class="sr-only">({labels.external})</span>
-              </a>
-            )
-          }
+          {lead.link ? (
+            <a class="case__link" href={lead.link.href} target="_blank" rel="noopener">
+              <span class="signal-link">{lead.link.label}</span>
+              <Icon name="arrow-up-right" />
+              <span class="sr-only">({labels.external})</span>
+            </a>
+          ) : (
+            isPrivate(lead) && <p class="case__note">{labels.private}</p>
+          )}
         </header>
 
         <ol class="steps">
@@ -125,7 +127,7 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
                   <span class="sr-only">({labels.external})</span>
                 </a>
               ) : (
-                project.id === 'assessment-ai' && <p class="case__note">{labels.private}</p>
+                isPrivate(project) && <p class="case__note">{labels.private}</p>
               )}
             </header>
 
@@ -147,6 +149,31 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
                 </li>
               )}
             </ol>
+            {project.image && (
+              <figure class="frame frame--card" data-tilt style={`--scroll: ${frameScroll(project.image)}`}>
+                <div class="frame__bar" aria-hidden="true">
+                  <span class="frame__dots">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span class="frame__url">{project.link?.label}</span>
+                </div>
+                <div class="frame__view">
+                  <picture>
+                    <source type="image/avif" srcset={`${project.image.src}.avif`} />
+                    <img
+                      src={`${project.image.src}.webp`}
+                      width={project.image.width}
+                      height={project.image.height}
+                      alt={project.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+              </figure>
+            )}
           </article>
         ))
       }
@@ -307,6 +334,16 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
     background: linear-gradient(160deg, rgb(91 140 255 / 0.08), transparent 55%);
   }
 
+  .case--text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case--text .case__copy {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(1.5rem, 1rem + 3vw, 4.5rem);
+    align-items: start;
+  }
+
   .case--lead h3 {
     font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
   }
@@ -368,8 +405,8 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
   }
 
   /* The screenshot scrolls through the live site while the card is hovered or focused. */
-  .case--lead:hover .frame__view img,
-  .case--lead:focus-within .frame__view img {
+  .case:hover .frame__view img,
+  .case:focus-within .frame__view img {
     transform: translateY(var(--scroll));
     transition: transform 7s cubic-bezier(0.45, 0, 0.55, 1);
   }
@@ -387,6 +424,12 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
     border-bottom: 1px solid var(--line);
   }
 
+  /* A card screenshot sits under the steps, in the wide column. */
+  .frame--card {
+    grid-column: 2;
+    max-width: 560px;
+  }
+
   .case__head--sticky {
     position: sticky;
     z-index: 1;
@@ -395,7 +438,8 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
   }
 
   @media (max-width: 1000px) {
-    .case--lead {
+    .case--lead,
+    .case--text .case__copy {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -403,6 +447,10 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
   @media (max-width: 900px) {
     .cases .case {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .frame--card {
+      grid-column: auto;
     }
 
     .case__head--sticky {
