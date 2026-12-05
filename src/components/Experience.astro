@@ -16,26 +16,28 @@ const { experience } = t;
       <h2 id="experience-title">{experience.title}</h2>
     </div>
 
-    <ol class="timeline" data-timeline>
+    <div class="timeline" data-timeline>
       <span class="timeline__signal" aria-hidden="true"></span>
-      {
-        experience.items.map((item, index) => (
-          <li class:list={['timeline__item', { 'is-current': item.current }]} style={`--reveal-delay: ${index * 120}ms`} data-reveal data-role>
-            <p class="timeline__period">{item.period}</p>
-            <span class="timeline__node" aria-hidden="true" />
-            <div class="timeline__body">
-              <h3>{item.org}</h3>
-              <p class="timeline__role">{item.role}</p>
-              <ul>
-                {item.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+      <ol class="timeline__list">
+        {
+          experience.items.map((item, index) => (
+            <li class:list={['timeline__item', { 'is-current': item.current }]} style={`--reveal-delay: ${index * 120}ms`} data-reveal data-role>
+              <p class="timeline__period">{item.period}</p>
+              <span class="timeline__node" aria-hidden="true" />
+              <div class="timeline__body">
+                <h3>{item.org}</h3>
+                <p class="timeline__role">{item.role}</p>
+                <ul>
+                  {item.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -44,6 +46,9 @@ const { experience } = t;
     --period: 190px;
     --rail: 40px;
     position: relative;
+  }
+
+  .timeline__list {
     display: grid;
     gap: clamp(2.5rem, 2rem + 2vw, 3.75rem);
     list-style: none;
@@ -100,6 +105,11 @@ const { experience } = t;
       0 0 0 9px rgb(169 196 255 / 0.2);
   }
 
+  /* The role being read also lights its dates, so the period is the first thing the eye lands on. */
+  .timeline__item:global(.is-explored) .timeline__period {
+    color: var(--key);
+  }
+
   .timeline__item {
     transition: opacity 300ms ease;
     position: relative;
@@ -110,6 +120,7 @@ const { experience } = t;
 
   .timeline__period {
     padding-top: 2px;
+    transition: color 300ms ease;
     color: var(--label);
     font-family: var(--font-mono);
     font-size: var(--fs-small);
@@ -118,6 +129,10 @@ const { experience } = t;
   }
 
   .timeline__node {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
     justify-self: center;
     width: 13px;
     height: 13px;
@@ -146,6 +161,19 @@ const { experience } = t;
   @media (prefers-reduced-motion: no-preference) {
     .is-current .timeline__node::after {
       animation: live 2.8s var(--ease-out) infinite;
+    }
+  }
+
+  /* Reduced motion: the highlight still follows the reader, but nothing travels or fades. */
+  @media (prefers-reduced-motion: reduce) {
+    .timeline__signal {
+      display: none;
+    }
+
+    .timeline__item,
+    .timeline__period,
+    .timeline__node {
+      transition: none;
     }
   }
 
