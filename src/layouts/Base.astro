@@ -2,10 +2,12 @@
 import '@fontsource-variable/sora/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/eb-garamond/latin-500-italic.css';
 import '../styles/global.css';
 import soraLatin from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 import plexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import plexMono500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+import garamondItalic from '@fontsource/eb-garamond/files/eb-garamond-latin-500-italic.woff2?url';
 import type { Content, Locale } from '../i18n';
 import heroFrames from '../content/hero-frames.json';
 
@@ -106,6 +108,7 @@ const structuredData = {
     <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexMono400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexMono500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={garamondItalic} as="font" type="font/woff2" crossorigin />
 
     <link rel="sitemap" href="/sitemap.xml" />
 

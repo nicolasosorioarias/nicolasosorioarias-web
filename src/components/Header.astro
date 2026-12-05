@@ -128,6 +128,14 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
     border-radius: 999px;
   }
 
+  .brand__name {
+    font-family: var(--font-signature);
+    font-size: 1.1875rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
   .brand__rule {
     width: 1px;
     height: 18px;
@@ -352,7 +360,10 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
   @media (max-width: 413px) {
     .brand {
       gap: 7px;
-      font-size: 0.875rem;
+    }
+
+    .brand__name {
+      font-size: 1.0625rem;
     }
 
     .brand :global(.logo) {

@@ -27,6 +27,8 @@
   /* Type */
   --font-display: 'Sora Variable', 'Sora Fallback', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, monospace;
+  /* The name in the header lockup: a classic Garamond italic, like a signature next to the mark. */
+  --font-signature: 'EB Garamond', Georgia, 'Times New Roman', serif;
 
   --fs-label: 0.8125rem;
   --fs-small: 0.9375rem;
