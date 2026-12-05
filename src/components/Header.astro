@@ -7,9 +7,13 @@ import type { Content } from '../i18n';
 
 interface Props {
   t: Content;
+  /** Prefix for section links: '' on the one-pager, '/' or '/es/' on other pages. */
+  home?: string;
+  /** The same page in the other language (defaults to the other home page). */
+  languageHref?: string;
 }
 
-const { t } = Astro.props;
+const { t, home = '', languageHref } = Astro.props;
 const { nav, hero } = t;
 // Contact lives in the button, so the inline links skip it; the phone menu keeps every section.
 const inlineItems = nav.items.filter((item) => item.id !== 'contact');
@@ -17,7 +21,7 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
 
 <header class="site-header" data-header>
   <div class="capsule">
-    <a class="brand" href="#top" aria-label={nav.home}>
+    <a class="brand" href={home ? home : '#top'} aria-label={nav.home}>
       <Logo />
       <span>{hero.name}</span>
     </a>
@@ -27,7 +31,7 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
         {
           inlineItems.map((item) => (
             <li>
-              <a href={`#${item.id}`} data-nav-link={item.id}>
+              <a href={`${home}#${item.id}`} data-nav-link={item.id}>
                 <span class="signal-link signal-link--quiet">{item.label}</span>
               </a>
             </li>
@@ -38,13 +42,13 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
     </nav>
 
     <div class="capsule__end">
-      <a class="lang" href={nav.language.otherHref} hreflang={nav.language.otherLang} lang={nav.language.otherLang}>
+      <a class="lang" href={languageHref ?? nav.language.otherHref} hreflang={nav.language.otherLang} lang={nav.language.otherLang}>
         <span class="lang__current" aria-hidden="true">{nav.language.current}</span>
         <span class="lang__other">{nav.language.other}</span>
         <span class="sr-only">, {nav.language.otherName}</span>
       </a>
 
-      <a class="btn btn-primary cta" href="#contact" data-magnetic>
+      <a class="btn btn-primary cta" href={`${home}#contact`} data-magnetic>
         {hero.ctaContact}
         <Icon name="arrow-right" />
       </a>
@@ -59,7 +63,7 @@ const inlineItems = nav.items.filter((item) => item.id !== 'contact');
             {
               nav.items.map((item) => (
                 <li>
-                  <a href={`#${item.id}`}>{item.label}</a>
+                  <a href={`${home}#${item.id}`}>{item.label}</a>
                 </li>
               ))
             }

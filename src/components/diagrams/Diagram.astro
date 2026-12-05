@@ -1,0 +1,14 @@
+---
+// Inline SVG diagrams for case studies, picked by the `diagram` field of the case study.
+import type { Locale } from '../../i18n';
+
+interface Props {
+  name: string;
+  locale: Locale;
+}
+
+const { name } = Astro.props;
+const known: string[] = [];
+---
+
+{known.includes(name) && <figure class="diagram" />}

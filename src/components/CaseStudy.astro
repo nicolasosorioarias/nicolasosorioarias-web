@@ -1,0 +1,226 @@
+---
+// One case study page. Sections come from the Markdown body (## headings); a section is only
+// written when there are facts for it, so pages can have different sections.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import Diagram from './diagrams/Diagram.astro';
+import { getContent, type Locale } from '../i18n';
+import { caseStudyPath, type CaseStudy } from '../lib/case-studies';
+
+interface Props {
+  entry: CaseStudy;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const locale = data.lang as Locale;
+const t = getContent(locale);
+const { Content } = await render(entry);
+const home = locale === 'en' ? '/' : '/es/';
+const paths = { en: caseStudyPath('en', data.urlSlug), es: caseStudyPath('es', data.urlSlug) };
+const site = Astro.site ?? new URL('https://nicolasosorioarias.com');
+const url = new URL(paths[locale], site).href;
+const labels = t.caseStudy;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  inLanguage: locale,
+  url,
+  image: new URL(`/og/og-${locale}.jpg`, site).href,
+  author: { '@type': 'Person', name: 'Nicolás Osorio Arias', url: new URL(home, site).href },
+  about: data.org,
+};
+---
+
+<Base
+  locale={locale}
+  t={t}
+  title={`${data.title} · ${labels.titleSuffix} · Nicolás Osorio`}
+  description={data.description}
+  paths={paths}
+  ogType="article"
+  jsonLd={jsonLd}
+  hero={false}
+>
+  <Header t={t} home={home} languageHref={paths[locale === 'en' ? 'es' : 'en']} />
+  <main id="main" class="case-study" tabindex="-1">
+    <article class="container" aria-labelledby="case-title">
+      <a class="back" href={`${home}#projects`}>
+        <Icon name="arrow-left" />
+        <span class="signal-link signal-link--quiet">{labels.back}</span>
+      </a>
+
+      <header class="case-study__head" id="top">
+        <p class="label case-study__kind">{labels.kind}</p>
+        <h1 id="case-title">{data.title}</h1>
+        <dl class="case-study__meta">
+          <div>
+            <dt class="label">{labels.org}</dt>
+            <dd>{data.org}</dd>
+          </div>
+          <div>
+            <dt class="label">{labels.role}</dt>
+            <dd>{data.role}</dd>
+          </div>
+          <div>
+            <dt class="label">{labels.period}</dt>
+            <dd>{data.period}</dd>
+          </div>
+        </dl>
+        {data.note && <p class="case-study__note">{data.note}</p>}
+      </header>
+
+      {data.diagram && <Diagram name={data.diagram} locale={locale} />}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <a class="btn btn-ghost case-study__more" href={`${home}#projects`}>
+        <Icon name="arrow-left" />
+        {labels.all}
+      </a>
+    </article>
+  </main>
+  <Footer t={t} home={home} />
+</Base>
+
+<style>
+  .case-study {
+    padding-block: calc(var(--header-h) + clamp(2.5rem, 2rem + 3vw, 5rem)) var(--section-space);
+  }
+
+  .case-study:focus {
+    outline: none;
+  }
+
+  .case-study article {
+    max-width: 880px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--key);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    text-decoration: none;
+  }
+
+  .back :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .case-study__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-study__kind {
+    color: var(--label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: var(--fs-h2);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .case-study__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+
+  .case-study__meta div {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .case-study__meta dt {
+    color: var(--label);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .case-study__meta dd {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .case-study__note {
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+  }
+
+  /* Markdown body: each ## is a node on a short trace. */
+  .prose {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .prose :global(h2) {
+    position: relative;
+    margin-top: 1.5rem;
+    padding-left: 26px;
+    font-size: var(--fs-h3);
+    letter-spacing: -0.02em;
+  }
+
+  .prose :global(h2)::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--night);
+  }
+
+  .prose :global(p),
+  .prose :global(ul) {
+    max-width: 66ch;
+    padding-left: 26px;
+    color: var(--text-2);
+  }
+
+  .prose :global(ul) {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 44px;
+  }
+
+  .prose :global(strong) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .case-study__more {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .case-study__more :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+</style>

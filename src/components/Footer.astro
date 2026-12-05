@@ -7,10 +7,17 @@ import type { Content } from '../i18n';
 
 interface Props {
   t: Content;
+  /** Link target for "back to top" on pages other than the one-pager. */
+  home?: string;
 }
 
 const { t } = Astro.props;
 const { footer, contact, meta, hero } = t;
+const { site } = footer;
+// Build date, so the footer says when the site last changed.
+const built = new Date();
+const updated = new Intl.DateTimeFormat(meta.lang === 'es' ? 'es-CO' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'America/Bogota' }).format(built);
+const updatedIso = built.toISOString().slice(0, 7);
 const hobbyIcons = ['dumbbell', 'headphones', 'bowl'] as const;
 const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
 ---
@@ -51,6 +58,24 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
       </ul>
     </section>
 
+    <section class="card site" aria-labelledby="site-title">
+      <h2 class="label" id="site-title">{site.title}</h2>
+      <p class="site__body">{site.body}</p>
+      <dl class="site__scores">
+        <dt class="label">{site.scoresLabel}</dt>
+        <dd>
+          {site.scores}
+          <span class="site__note">{site.scoresNote}</span>
+        </dd>
+      </dl>
+      <a class="site__source" href={site.sourceHref} target="_blank" rel="noopener">
+        <Icon name="github" />
+        <span class="signal-link">{site.sourceLabel}</span>
+        <Icon name="arrow-up-right" class="site__arrow" />
+        <span class="sr-only"> ({t.projects.labels.external})</span>
+      </a>
+    </section>
+
     <div class="bar">
       <p class="bar__brand">
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -59,7 +84,7 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
         </svg>
         <span>{hero.name}</span>
       </p>
-      <p>{footer.built}</p>
+      <p>{site.updatedLabel}: <time datetime={updatedIso}>{updated}</time></p>
       <p>{footer.rights}</p>
       <a class="bar__top" href="#top" data-to-top>
         <span>{footer.top}</span>
@@ -272,6 +297,67 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
   }
 
   /* Bottom bar */
+  .site {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1rem clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  }
+
+  .site h2 {
+    grid-column: 1 / -1;
+  }
+
+  .site__body {
+    color: var(--text-2);
+  }
+
+  .site__scores {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .site__scores dt {
+    color: var(--label);
+  }
+
+  .site__scores dd {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+  }
+
+  .site__note {
+    color: var(--text-2);
+    font-size: var(--fs-label);
+  }
+
+  .site__source {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--key);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    text-decoration: none;
+  }
+
+  .site__source :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .site__source :global(.site__arrow) {
+    width: 14px;
+    height: 14px;
+  }
+
   .bar {
     grid-column: 1 / -1;
     display: grid;
@@ -351,7 +437,8 @@ const nPath = `M${ICON_NODES.map((node) => `${node.x} ${node.y}`).join(' L')}`;
   }
 
   @media (max-width: 860px) {
-    .colophon__inner {
+    .colophon__inner,
+    .site {
       grid-template-columns: minmax(0, 1fr);
     }
 

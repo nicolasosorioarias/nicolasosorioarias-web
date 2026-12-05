@@ -123,7 +123,8 @@
       "result": "Resultado",
       "stack": "Stack",
       "external": "se abre en una pestaña nueva",
-      "private": "Prototipo interno, sin enlace público"
+      "private": "Prototipo interno, sin enlace público",
+      "caseStudy": "Leer el caso de estudio"
     },
     "items": [
       {
@@ -387,6 +388,29 @@
       "Cocina saludable"
     ],
     "dayLabel": "De día en Bogotá",
-    "nightLabel": "De noche en Bogotá"
+    "nightLabel": "De noche en Bogotá",
+    "site": {
+      "title": "Sobre este sitio",
+      "body": "Construido con Astro como HTML estático y desplegado en Cloudflare Workers. Cada efecto del puntero tiene un equivalente con teclado o con scroll, el movimiento se detiene con la preferencia de movimiento reducido y el contraste del texto está medido sobre el video.",
+      "scoresLabel": "Lighthouse",
+      "scores": "Escritorio 100 / 100 / 100 / 100 · Móvil 97 / 100 / 100 / 100",
+      "scoresNote": "Performance, Accesibilidad, Buenas prácticas, SEO",
+      "sourceLabel": "Código en GitHub",
+      "sourceHref": "https://github.com/nicolasosorioarias/nicolasosorioarias-web",
+      "updatedLabel": "Última actualización"
+    }
+  },
+  "caseStudy": {
+    "kind": "Caso de estudio",
+    "titleSuffix": "Caso de estudio",
+    "back": "Volver a proyectos",
+    "all": "Todos los proyectos",
+    "org": "Empresa",
+    "role": "Rol",
+    "period": "Período"
+  },
+  "recommendations": {
+    "title": "Recomendaciones",
+    "items": []
   }
 }

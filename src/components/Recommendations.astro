@@ -1,0 +1,88 @@
+---
+// Recommendation quotes, taken word for word from LinkedIn with each author's permission.
+// Not on the page yet: add items to recommendations.items in src/content/en.json and es.json
+// ({ "quote": "...", "name": "...", "role": "...", "company": "..." }), then uncomment
+// <Recommendations /> in src/components/Page.astro. Renders nothing while the list is empty.
+import type { Content } from '../i18n';
+
+interface Props {
+  t: Content;
+}
+
+type Recommendation = { quote: string; name: string; role: string; company: string };
+
+const { t } = Astro.props;
+const { recommendations } = t;
+const items = recommendations.items as Recommendation[];
+---
+
+{
+  items.length > 0 && (
+    <section class="section recommendations" id="recommendations" aria-labelledby="recommendations-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="flow-node" aria-hidden="true" data-flow-node />
+          <h2 id="recommendations-title">{recommendations.title}</h2>
+        </div>
+        <ul class="quotes">
+          {items.map((item) => (
+            <li data-reveal>
+              <figure>
+                <blockquote>
+                  <p>{item.quote}</p>
+                </blockquote>
+                <figcaption>
+                  <span class="quotes__name">{item.name}</span>
+                  <span class="quotes__role">
+                    {item.role}, {item.company}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+  }
+
+  .quotes figure {
+    display: grid;
+    gap: 1.25rem;
+    height: 100%;
+    margin: 0;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--night-raised);
+  }
+
+  .quotes blockquote p {
+    color: var(--text);
+  }
+
+  .quotes figcaption {
+    display: grid;
+    gap: 0.25rem;
+    align-self: end;
+  }
+
+  .quotes__name {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .quotes__role {
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+  }
+</style>

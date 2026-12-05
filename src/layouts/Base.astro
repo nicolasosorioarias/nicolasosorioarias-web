@@ -15,13 +15,24 @@ interface Props {
   /** Error pages: no canonical, alternates or structured data, and kept out of search results. */
   notFound?: boolean;
   title?: string;
+  /** Meta description for this page (defaults to the home page's). */
+  description?: string;
+  /** Paths of this page in each language (defaults to the two home pages). */
+  paths?: { en: string; es: string };
+  /** Open Graph type: the home pages are a profile, case studies an article. */
+  ogType?: 'profile' | 'article';
+  /** Structured data for this page (defaults to the home page's). */
+  jsonLd?: Record<string, unknown>;
+  /** Pages without the hero sequence skip its image preload. */
+  hero?: boolean;
 }
 
-const { locale, t, notFound = false, title } = Astro.props;
+const { locale, t, notFound = false, title, description = t.meta.description, paths = { en: '/', es: '/es/' }, ogType = 'profile', jsonLd, hero = true } = Astro.props;
 const site = Astro.site ?? new URL('https://nicolasosorioarias.com');
-const enUrl = new URL('/', site).href;
-const esUrl = new URL('/es/', site).href;
+const enUrl = new URL(paths.en, site).href;
+const esUrl = new URL(paths.es, site).href;
 const canonical = locale === 'en' ? enUrl : esUrl;
+const pageTitle = title ?? t.meta.title;
 // 1200x630 share image built by scripts/build-og.mjs from the hero close-up.
 const ogImage = new URL(`/og/og-${locale}.jpg`, site).href;
 
@@ -34,8 +45,9 @@ const person = {
   image: ogImage,
   email: `mailto:${t.contact.email}`,
   sameAs: [t.contact.linkedinHref, t.contact.githubHref],
-  knowsAbout: t.stack.items,
+  knowsAbout: t.stack.groups.flatMap((group) => group.items),
 };
+const structuredData = jsonLd ?? person;
 ---
 
 <!doctype html>
@@ -43,9 +55,9 @@ const person = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ?? t.meta.title}</title>
+    <title>{pageTitle}</title>
     {notFound && <meta name="robots" content="noindex" />}
-    <meta name="description" content={t.meta.description} />
+    <meta name="description" content={description} />
     <meta name="author" content="Nicolás Osorio Arias" />
     <meta name="theme-color" content="#0A1222" />
     {
@@ -68,10 +80,10 @@ const person = {
 
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Nicolás Osorio" />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
@@ -80,18 +92,24 @@ const person = {
     <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta property="og:locale" content={t.meta.locale} />
     <meta property="og:locale:alternate" content={t.meta.alternateLocale} />
-    <meta property="profile:first_name" content="Nicolás" />
-    <meta property="profile:last_name" content="Osorio Arias" />
+    {
+      ogType === 'profile' && (
+        <>
+          <meta property="profile:first_name" content="Nicolás" />
+          <meta property="profile:last_name" content="Osorio Arias" />
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t.meta.title} />
-    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
 
     <script
       is:inline
       define:vars={{
-        heroImages: notFound
+        heroImages: notFound || !hero
           ? null
           : Object.fromEntries(
               Object.entries(heroFrames.variants).map(([name, variant]) => [
@@ -139,7 +157,7 @@ const person = {
         document.head.appendChild(link);
       })();
     </script>
-    {!notFound && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    {!notFound && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>

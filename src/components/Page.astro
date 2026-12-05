@@ -8,6 +8,7 @@ import Experience from './Experience.astro';
 import HowIWork from './HowIWork.astro';
 import Stack from './Stack.astro';
 import Closing from './Closing.astro';
+// import Recommendations from './Recommendations.astro';
 import Footer from './Footer.astro';
 import { getContent, type Locale } from '../i18n';
 
@@ -31,6 +32,8 @@ const t = getContent(locale);
       <Experience t={t} />
       <HowIWork t={t} />
       <Stack t={t} />
+      {/* Recommendations: uncomment once real quotes are in the content files (see Recommendations.astro). */}
+      {/* <Recommendations t={t} /> */}
       <Closing t={t} />
     </div>
   </main>
