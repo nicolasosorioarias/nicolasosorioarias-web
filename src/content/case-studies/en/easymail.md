@@ -7,6 +7,7 @@ description: "Case study: Easymail, a shipping-management platform built and lau
 org: Fusepong
 period: 2019–2020
 role: Full-Stack Developer and Project Lead
+diagram: easymail-architecture
 order: 2
 ---
 

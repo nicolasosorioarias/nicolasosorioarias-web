@@ -7,6 +7,7 @@ description: "Caso de estudio: Easymail, plataforma de gestión de envíos const
 org: Fusepong
 period: 2019–2020
 role: Desarrollador Full-Stack y Líder de Proyecto
+diagram: easymail-architecture
 order: 2
 ---
 

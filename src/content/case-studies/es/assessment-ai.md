@@ -8,6 +8,7 @@ org: Blackboard (Anthology)
 period: 2020–2026
 role: Ingeniero de Software Mid-Senior
 note: Prototipo interno, sin enlace público. Después lo desarrolló otro equipo.
+diagram: assessment-flow
 order: 1
 ---
 

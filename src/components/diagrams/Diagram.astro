@@ -1,5 +1,7 @@
 ---
 // Inline SVG diagrams for case studies, picked by the `diagram` field of the case study.
+// Each one is a figure: the SVG carries a title and a full text description for screen
+// readers, and a short visible caption says what to take from it. Facts come from the CV only.
 import type { Locale } from '../../i18n';
 
 interface Props {
@@ -7,8 +9,240 @@ interface Props {
   locale: Locale;
 }
 
-const { name } = Astro.props;
-const known: string[] = [];
+const { name, locale } = Astro.props;
+
+type Step = { who: string; label: string; kind: 'person' | 'system' | 'model' };
+
+const flow: Record<Locale, { title: string; desc: string; caption: string; steps: Step[] }> = {
+  en: {
+    title: 'How the prototype handles a request',
+    desc: 'The instructor asks for a question or feedback. The prototype adds the course context and the chosen difficulty, builds the prompt and sends it to OpenAI GPT. The suggested question or feedback goes back to the instructor, and the change is applied only after the instructor approves it.',
+    caption: 'Request flow: nothing is applied until the instructor approves it.',
+    steps: [
+      { who: 'Instructor', label: 'Asks for a question or feedback', kind: 'person' },
+      { who: 'Prototype', label: 'Course context and difficulty', kind: 'system' },
+      { who: 'Prototype', label: 'Builds the prompt', kind: 'system' },
+      { who: 'OpenAI GPT', label: 'Generates a suggestion', kind: 'model' },
+      { who: 'Prototype', label: 'Suggested question or feedback', kind: 'system' },
+      { who: 'Instructor', label: 'Reviews and approves', kind: 'person' },
+      { who: 'Prototype', label: 'Change applied', kind: 'system' },
+    ],
+  },
+  es: {
+    title: 'Cómo el prototipo atiende una solicitud',
+    desc: 'El instructor pide una pregunta o retroalimentación. El prototipo suma el contexto del curso y la dificultad elegida, arma el prompt y lo envía a OpenAI GPT. La pregunta o retroalimentación sugerida vuelve al instructor, y el cambio se aplica solo después de que el instructor lo aprueba.',
+    caption: 'Flujo de una solicitud: nada se aplica hasta que el instructor lo aprueba.',
+    steps: [
+      { who: 'Instructor', label: 'Pide una pregunta o retroalimentación', kind: 'person' },
+      { who: 'Prototipo', label: 'Contexto del curso y dificultad', kind: 'system' },
+      { who: 'Prototipo', label: 'Arma el prompt', kind: 'system' },
+      { who: 'OpenAI GPT', label: 'Genera una sugerencia', kind: 'model' },
+      { who: 'Prototipo', label: 'Pregunta o retroalimentación sugerida', kind: 'system' },
+      { who: 'Instructor', label: 'Revisa y aprueba', kind: 'person' },
+      { who: 'Prototipo', label: 'Se aplica el cambio', kind: 'system' },
+    ],
+  },
+};
+
+type Card = { label: string; tech: string; core?: boolean };
+
+const architecture: Record<Locale, { title: string; desc: string; caption: string; footer: string; cards: Card[] }> = {
+  en: {
+    title: 'Easymail architecture',
+    desc: 'A backend API in Ruby on Rails with PostgreSQL sits in the middle. A web back office in Vue.js connects to it on one side, and an iOS and Android app built with Cordova and Firebase connects on the other.',
+    caption: 'One backend serving the web back office and the mobile app.',
+    footer: 'One developer · 70 days',
+    cards: [
+      { label: 'Web back office', tech: 'Vue.js' },
+      { label: 'Backend API', tech: 'Ruby on Rails · PostgreSQL', core: true },
+      { label: 'iOS and Android app', tech: 'Cordova · Firebase' },
+    ],
+  },
+  es: {
+    title: 'Arquitectura de Easymail',
+    desc: 'En el centro, un backend en Ruby on Rails con PostgreSQL. De un lado se conecta el backoffice web en Vue.js y del otro la app iOS y Android construida con Cordova y Firebase.',
+    caption: 'Un solo backend para el backoffice web y la app móvil.',
+    footer: 'Un desarrollador · 70 días',
+    cards: [
+      { label: 'Backoffice web', tech: 'Vue.js' },
+      { label: 'Backend API', tech: 'Ruby on Rails · PostgreSQL', core: true },
+      { label: 'App iOS y Android', tech: 'Cordova · Firebase' },
+    ],
+  },
+};
+
+const id = `diagram-${name}-${locale}`;
+const STEP = 58;
+const TOP = 30;
 ---
 
-{known.includes(name) && <figure class="diagram" />}
+{
+  name === 'assessment-flow' && (
+    <figure class="diagram">
+      <svg viewBox={`0 0 360 ${TOP * 2 + STEP * 6}`} role="img" aria-labelledby={`${id}-t ${id}-d`}>
+        <title id={`${id}-t`}>{flow[locale].title}</title>
+        <desc id={`${id}-d`}>{flow[locale].desc}</desc>
+        <line class="rail" x1="20" y1={TOP} x2="20" y2={TOP + STEP * 6} />
+        {flow[locale].steps.slice(1).map((_, i) => (
+          <path class="chevron" d={`M15 ${TOP + STEP * i + STEP / 2 - 2} l5 5 l5 -5`} />
+        ))}
+        {flow[locale].steps.map((step, i) => {
+          const y = TOP + STEP * i;
+          return (
+            <g class={`step step--${step.kind}`}>
+              {step.kind === 'model' ? (
+                <rect class="node" x="13" y={y - 7} width="14" height="14" transform={`rotate(45 20 ${y})`} />
+              ) : (
+                <circle class="node" cx="20" cy={y} r="7" />
+              )}
+              <text class="who" x="44" y={y - 7}>
+                {step.who}
+              </text>
+              <text class="what" x="44" y={y + 13}>
+                {step.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>{flow[locale].caption}</figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'easymail-architecture' && (
+    <figure class="diagram">
+      <svg viewBox="0 0 360 372" role="img" aria-labelledby={`${id}-t ${id}-d`}>
+        <title id={`${id}-t`}>{architecture[locale].title}</title>
+        <desc id={`${id}-d`}>{architecture[locale].desc}</desc>
+        {[0, 1].map((i) => {
+          const y1 = 16 + 72 + i * 120;
+          return (
+            <g class="link">
+              <line x1="180" y1={y1 + 8} x2="180" y2={y1 + 40} />
+              <path d={`M174 ${y1 + 14} l6 -6 l6 6`} />
+              <path d={`M174 ${y1 + 34} l6 6 l6 -6`} />
+            </g>
+          );
+        })}
+        {architecture[locale].cards.map((card, i) => {
+          const y = 16 + i * 120;
+          return (
+            <g class:list={['card', { 'card--core': card.core }]}>
+              <rect x="20" y={y} width="320" height="72" rx="12" />
+              <text class="what" x="40" y={y + 31}>
+                {card.label}
+              </text>
+              <text class="who" x="40" y={y + 53}>
+                {card.tech}
+              </text>
+            </g>
+          );
+        })}
+        <text class="footer" x="180" y="360" text-anchor="middle">
+          {architecture[locale].footer}
+        </text>
+      </svg>
+      <figcaption>{architecture[locale].caption}</figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .diagram {
+    display: grid;
+    gap: 1rem;
+    max-width: 440px;
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--night-raised);
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .rail {
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+
+  .chevron,
+  .link path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .link line {
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+
+  .node {
+    fill: var(--night);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  /* People act at both ends of the flow: their nodes are filled. */
+  .step--person .node {
+    fill: var(--key);
+    stroke: var(--key);
+  }
+
+  .step--model .node {
+    fill: var(--accent);
+  }
+
+  .who {
+    fill: var(--label);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .what {
+    fill: var(--text);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .card rect {
+    fill: var(--night);
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+
+  .card--core rect {
+    stroke: var(--key);
+  }
+
+  .footer {
+    fill: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  figcaption {
+    color: var(--text-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 480px) {
+    .diagram {
+      padding: 1rem 0.9rem;
+    }
+  }
+</style>
