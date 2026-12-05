@@ -432,7 +432,7 @@
       "title": "About this site",
       "body": "Built with Astro as static HTML and deployed on Cloudflare Workers. Every pointer effect has a keyboard or scroll equivalent, motion stops under reduced-motion settings, and text contrast is measured over the footage.",
       "scoresLabel": "Lighthouse",
-      "scores": "Desktop 100 / 100 / 100 / 100 · Mobile 84 / 100 / 100 / 100",
+      "scores": "Desktop 99 / 100 / 100 / 100 · Mobile 80 / 100 / 100 / 100",
       "scoresNote": "Performance, Accessibility, Best Practices, SEO",
       "sourceLabel": "Source on GitHub",
       "sourceHref": "https://github.com/nicolasosorioarias/nicolasosorioarias-web",
