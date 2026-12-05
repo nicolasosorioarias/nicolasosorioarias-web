@@ -14,7 +14,6 @@ import { canFollowPointer } from './pointer';
 const GLOW = [
   '.capsule',
   '.case--lead',
-  '[data-principle]',
   '.colophon .card',
   '.group__items li',
   '.cv-group',
