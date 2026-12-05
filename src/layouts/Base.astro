@@ -191,5 +191,9 @@ const structuredData = {
   <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
     <slot />
+    <script>
+      import { initAlive } from '../scripts/alive';
+      initAlive();
+    </script>
   </body>
 </html>

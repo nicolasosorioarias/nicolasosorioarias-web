@@ -564,3 +564,119 @@ a:focus-visible > .signal-link::before {
     display: none;
   }
 }
+
+/* ---------- Alive layer (src/scripts/alive.ts): fine pointers, motion allowed ---------- */
+/* A soft light that trails the cursor, above everything but blended so text keeps its contrast. */
+.cursor-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 760px;
+  height: 760px;
+  margin: -380px 0 0 -380px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(120 160 255 / 0.15), rgb(140 92 255 / 0.06) 48%, transparent 72%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  will-change: transform;
+}
+
+/* The page's dot grid, brighter, revealed in a circle around the cursor (behind content). */
+.cursor-dots {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background-image: radial-gradient(rgb(169 196 255 / 0.7) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(closest-side, #000, rgb(0 0 0 / 0.45) 50%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  will-change: transform;
+}
+
+html.cursor-in .cursor-light,
+html.cursor-in .cursor-dots {
+  opacity: 1;
+}
+
+/* Border light that follows the cursor and grows as it gets closer (proximity, not only hover). */
+.glow-edge {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--gx, -999px) var(--gy, -999px),
+    rgb(225 235 255 / 1),
+    rgb(91 140 255 / 0.7) 35%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--go, 0);
+  pointer-events: none;
+}
+
+/* Magnetic: buttons and compact links lean toward a nearby cursor and spring back. */
+.is-magnet {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Titles catch the light under the cursor. */
+.alive .is-catching.is-lit-text {
+  background: radial-gradient(240px circle at var(--tx) var(--ty), #fff 0%, var(--key) 32%, var(--text) 64%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Stack pills lift a little under the cursor. */
+.alive .group__items li {
+  transition:
+    transform 300ms var(--ease-out),
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+.alive .group__items li:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* A small signal pulse where the visitor clicks. */
+.cursor-pulse {
+  position: fixed;
+  z-index: 61;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1.5px solid var(--key);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: cursor-pulse 650ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes cursor-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}

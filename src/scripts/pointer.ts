@@ -70,21 +70,7 @@ export function initSpotlights(root: ParentNode = document) {
   });
 }
 
-export function initMagnetic(root: ParentNode = document) {
-  root.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    const strength = 0.22;
-    const max = 6;
-    trackPointer(el, {
-      move: ({ x, y, width, height }) => {
-        const dx = Math.max(-max, Math.min(max, (x - width / 2) * strength));
-        const dy = Math.max(-max, Math.min(max, (y - height / 2) * strength));
-        el.style.setProperty('--mx', `${dx.toFixed(1)}px`);
-        el.style.setProperty('--my', `${dy.toFixed(1)}px`);
-      },
-      leave: () => {
-        el.style.setProperty('--mx', '0px');
-        el.style.setProperty('--my', '0px');
-      },
-    });
-  });
-}
+/** Magnetic elements are now handled by the alive layer (src/scripts/alive.ts), which pulls
+ *  `[data-magnetic]` toward a nearby cursor, not only one already over it. Kept so existing
+ *  imports keep working. */
+export function initMagnetic(_root: ParentNode = document) {}
