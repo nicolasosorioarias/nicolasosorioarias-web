@@ -1,5 +1,15 @@
 @import './tokens.css';
 
+/* Fraunces Italic (SIL OFL 1.1, see src/assets/fonts/OFL-Fraunces.txt), frozen as a static
+   instance at the header's settings: weight 500, SOFT 50, WONK 1, optical size 24. Latin only. */
+@font-face {
+  font-family: 'Fraunces Signature';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/fraunces-signature-italic.woff2') format('woff2');
+}
+
 /* Metric-matched fallbacks so the swap to the web fonts does not shift the layout. */
 @font-face {
   font-family: 'Sora Fallback';
