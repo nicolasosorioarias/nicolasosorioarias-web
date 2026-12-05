@@ -79,7 +79,8 @@ const footerMark = wordmarkSvg({ id: 'footer-nico', n: 5, label: '' });
     <div class="bar">
       <p class="bar__brand">
         <span class="bar__mark" set:html={footerMark} />
-        <span>{hero.name}</span>
+        <span class="bar__rule" aria-hidden="true"></span>
+        <span class="bar__name">{hero.name}</span>
       </p>
       <p>{site.updatedLabel}: <time datetime={updatedIso}>{updated}</time></p>
       <p>{footer.rights}</p>
@@ -369,14 +370,25 @@ const footerMark = wordmarkSvg({ id: 'footer-nico', n: 5, label: '' });
     font-size: var(--fs-label);
   }
 
+  /* Same lockup as the header: the mark, a thin rule and the name as a signature. */
   .bar__brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     color: var(--text);
-    font-family: var(--font-display);
-    font-size: var(--fs-body);
-    font-weight: 600;
+  }
+
+  .bar__rule {
+    width: 1px;
+    height: 16px;
+    background: rgb(91 140 255 / 0.45);
+  }
+
+  .bar__name {
+    font-family: var(--font-signature);
+    font-size: 1.0625rem;
+    font-style: italic;
+    font-weight: 500;
   }
 
   .bar__mark {
