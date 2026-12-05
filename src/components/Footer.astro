@@ -64,7 +64,7 @@ const footerMark = wordmarkSvg({ id: 'footer-nico', n: 5, label: '' });
       <dl class="site__scores">
         <dt class="label">{site.scoresLabel}</dt>
         <dd>
-          {site.scores}
+          {site.scores.split(' · ').map((line) => <span class="site__score">{line.split(' ')[0]} <span class="site__nums">{line.split(' ').slice(1).join(' ')}</span></span>)}
           <span class="site__note">{site.scoresNote}</span>
         </dd>
       </dl>
@@ -317,6 +317,11 @@ const footerMark = wordmarkSvg({ id: 'footer-nico', n: 5, label: '' });
 
   .site__scores dt {
     color: var(--label);
+  }
+
+  /* One device per line; the four scores never break apart. */
+  .site__nums {
+    white-space: nowrap;
   }
 
   .site__scores dd {
