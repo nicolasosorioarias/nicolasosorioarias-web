@@ -2,7 +2,7 @@
 
 [![Preview of nicolasosorioarias.com](public/og/og-en.jpg)](https://nicolasosorioarias.com)
 
-Source of [nicolasosorioarias.com](https://nicolasosorioarias.com), the personal website of Nicolás Osorio Arias, Senior Software Engineer (Full-Stack & AI Product). One page in English (`/`) and Spanish (`/es/`).
+Source of [nicolasosorioarias.com](https://nicolasosorioarias.com), the personal website of Nicolás Osorio Arias, Senior Full-Stack Software Engineer. One page in English (`/`) and Spanish (`/es/`).
 
 ## Lighthouse (production build)
 
