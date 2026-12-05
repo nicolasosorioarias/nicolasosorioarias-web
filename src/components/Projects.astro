@@ -44,8 +44,10 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
 
       <div class="case__copy">
         <header class="case__head">
+          <p class="case__tag">{lead.tag}</p>
           <h3 id={`case-${lead.id}`}>{lead.title}</h3>
           <p class="case__meta">{lead.org} · {lead.period}</p>
+          <p class="case__highlight">{lead.highlight}</p>
           {lead.link ? (
             <a class="case__link" href={lead.link.href} target="_blank" rel="noopener">
               <span class="signal-link">{lead.link.label}</span>
@@ -125,10 +127,12 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
               <span class="spot__glow" />
             </span>
             <header class="case__head case__head--sticky">
+              <p class="case__tag">{project.tag}</p>
               <h3 id={`case-${project.id}`}>{project.title}</h3>
               <p class="case__meta">
                 {project.org} · {project.period}
               </p>
+              <p class="case__highlight">{project.highlight}</p>
               {project.link ? (
                 <a class="case__link" href={project.link.href} target="_blank" rel="noopener">
                   <span class="signal-link">{project.link.label}</span>
@@ -276,6 +280,26 @@ const frameScroll = (image: NonNullable<Project['image']>) => {
   .case__study--card {
     grid-column: 2;
     margin-left: 30px;
+  }
+
+  /* Scannable at a glance: what kind of work, then the one result to remember. */
+  .case__tag {
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--key);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .case__highlight {
+    max-width: 40ch;
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .case__note {
